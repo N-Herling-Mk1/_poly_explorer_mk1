@@ -1,0 +1,570 @@
+% =====================================================================
+%  Vieta Conditions and a Real (a,b) Parameterization of the Cubic
+%  Working draft  --  _poly_explorer_mk1, paper/deg3   (companion to paper/deg2)
+%  Target: The Mathematical Gazette  (fallback: Mathematics Magazine / Monthly)
+%  Same two-part plan as deg2. Part I opens with the author's (a,b,k) root circle and gauge freedom (Mar 2026
+%  notes), then master relations, self-similar cubic, forced substitution. Part II: root bounds.
+% =====================================================================
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\graphicspath{{figs/}}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\renewcommand{\thepart}{\Roman{part}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textsf{[TODO: #1]}}}
+\newcommand{\vet}[1]{\textcolor{orange!80!black}{\textsf{[VET: #1]}}}
+\newcommand{\discuss}[1]{\textcolor{blue!60!black}{\textsf{[DISCUSS: #1]}}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+
+\title[The cubic from a lifted root circle]{Vieta Conditions and a Real $(a,b)$ Parameterization of the Cubic:\\ The Lifted Root Circle, a Forced Substitution, and Root Bounds}
+\author{Nathan ``Steve\_'' Herling}
+\address{University of Arizona, Tucson, AZ, USA}
+\email{nth@arizona.edu}
+\date{Working draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+Write the roots of a depressed cubic as $a\pm b$ and $-2a$, and draw the circle of radius $b$ about $(a,0)$: it meets the real axis at the pair. Now lift its centre to $(a,k)$. The circle meets the axis at $a\pm\sqrt{b^2-k^2}$, so the cubic sees only $D=b^2-k^2$, and the lift $k$ is a free \emph{gauge}. When $|k|<b$ the circle cuts the axis at two real roots; when $|k|>b$ it floats, and the tangent from $(a,0)$ to the circle has length $\eta=\sqrt{k^2-b^2}$, which places the complex pair at $a\pm i\eta$. At fixed $D$ the circles form a coaxal pencil whose base points are the real roots, or whose limiting points are the complex roots, and the rectangular hyperbola $(x-a)^2-y^2=D$ has every root as a vertex.
+Vieta's conditions become the master relations $p=-(3a^2+D)$, $q=2a(a^2-D)$. Eliminating $D$ shows that the centre satisfies a scaled copy of the cubic, $8a^3+2pa-q=0$, so the substitution that removes its linear term is forced: $a=s\cos\theta$, $s\cosh t$ or $s\sinh t$ with $s=\sqrt{|p|/3}$. The triple-angle identity fixes $\theta$ or $t$ from $q$, and the first master relation returns $\sqrt D$ or $\eta$; one substitution gives all three roots in real arithmetic.
+Part II bounds the roots. Shifting to a critical point gives \emph{twin cubics} $u^3\pm3su^2+Z_\pm$, to which the quadratic's ``a square is non-negative'' fence applies. With the depressed fence $F_0=-q/p$ every real root gets an explicit bracket, the brackets tighten under a monotone rational iteration, and they give certified Newton starts. For complex roots, $|r|\le\sqrt[3]{4|q|}$ and $|z|\ge\sqrt[3]{|q|/2}$.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+The companion paper~\cite{H2} writes the roots of a quadratic as $a\pm b$. This paper starts the cubic the same way, from the roots rather than from the curve. After the standard shift the roots of $X^3+pX+q$ sum to zero, so two of them can be written as a pair about a centre $a$ and the third is then forced:
+\begin{equation}
+  r_{1,2}=a\pm b,\qquad r_3=-2a .
+\end{equation}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_circle.pdf}
+\caption{The root circle $(x-a)^2+(y-k)^2=b^2$ drawn on the graph of the cubic. (a) $X^3-3X+1$, $b>|k|$: the circles with $k=0$ (bold) and $k=0.5$ (dashed) cut the real axis exactly where the graph does, at $a\pm\sqrt D=1.532$, $0.347$; the third crossing is $-2a=-1.879$. (b) $X^3-3X+2$, $b=|k|$: the circles with $k=0.6$ (bold) and $k=1.1$ (dashed) touch the axis at the double root $a=1$, where the graph is also tangent; the third crossing is $-2a=-2$. (c) $X^3-3X+4$, $b<|k|$, lift $k=1.2$: the circle floats; the tangent from $(a,0)$ has length $\eta=\sqrt{k^2-b^2}=0.785$, and swung onto $x=a$ it marks the complex root $1.098+0.785i$, which the graph cannot show. The graph crosses only at $-2a=-2.196$. (d) $X^3+3X-4$, lift $k=2.4$: the complex root $-\tfrac12+1.936i$ and the real root $-2a=1$.}
+\label{fig:circle}
+\end{figure}
+
+
+\emph{The circle and its lift.} The circle of radius $b$ about $(a,0)$ meets the real axis at $r_1,r_2$. Nothing ties the centre to the axis. Lift it to $(a,k)$ and the circle meets the axis at $a\pm\sqrt{b^2-k^2}$. So the cubic does not see $b$ and $k$ separately, only
+\begin{equation}
+  D=b^2-k^2 ,
+\end{equation}
+the power of $(a,0)$ with its sign reversed. The lift $k$ is a free gauge. Its geometry carries the whole root classification (Section~\ref{sec:circle}, Figure~\ref{fig:circle}):
+\begin{itemize}
+\item $|k|<b$: the circle cuts the axis, and the half-chord $\sqrt D=b\cos\vartheta=k\cot\vartheta$ (with $k=b\sin\vartheta$) gives two real roots $a\pm\sqrt D$;
+\item $|k|=b$: the circle is tangent to the axis at the double root $a$;
+\item $|k|>b$: the circle floats, the tangent from $(a,0)$ has length $\eta=\sqrt{k^2-b^2}$, and the complex roots are $a\pm i\eta$.
+\end{itemize}
+At fixed $D$ the circles form a coaxal pencil with the real axis as radical axis: the real roots are its base points and the complex roots its limiting points. The rectangular hyperbola $(x-a)^2-y^2=D$ has every root as a vertex, on the real axis or on the line $x=a$. Read as the Argand plane, the plane of the graph holds both classes without overlap.
+
+\emph{The algebra.} Vieta's conditions become two master relations (Section~\ref{sec:decomp}),
+\begin{equation}\label{eq:master0}
+  p=-(3a^2+D),\qquad q=2a(a^2-D).
+\end{equation}
+Eliminating $D$ gives a scaled copy of the cubic for the centre (Theorem~\ref{thm:selfsim}):
+\begin{equation}\label{eq:selfsim0}
+  8a^3+2pa-q=0 .
+\end{equation}
+Its linear term is removed by $a=s\cos\theta$ with $s^2=-p/3$, because then $2pa=-6s^3\cos\theta$ and
+\begin{equation}\label{eq:sub0}
+  8s^3\cos^3\theta-6s^3\cos\theta=2s^3\big(4\cos^3\theta-3\cos\theta\big)=2s^3\cos3\theta=q .
+\end{equation}
+So $\theta=\tfrac13\arccos(q/2s^3)$ and the guaranteed real root is
+\begin{equation}\label{eq:r30}
+  r_3=-2a=-2s\cos\theta ,
+\end{equation}
+with the half-split $\sqrt D=\sqrt3\,s\sin\theta$ returned by the first relation in~\eqref{eq:master0}. When $|q|>2s^3$ the same steps with $a=\sigma s\cosh t$ give $\cosh3t=|q|/2s^3$, and when $p>0$ the substitution $a=s\sinh t$ gives $\sinh3t=q/2s^3$. One substitution gives all three roots in real arithmetic, for every sign pattern (Theorem~\ref{thm:solve}).
+
+\begin{example}[three distinct real roots]\label{ex:three}
+$X^3-7X+6$: $p=-7$, $q=6$, $s=\sqrt{7/3}$, so $q/2s^3=9\sqrt{21}/49\approx0.8417\le1$ and the cosine substitution applies:
+\begin{equation}\label{eq:ex1}
+  3\theta=\arccos(0.8417)=32.68^\circ,\quad \theta=10.89^\circ,\quad a=s\cos\theta=\tfrac32,\quad \sqrt D=\sqrt3\,s\sin\theta=\tfrac12 .
+\end{equation}
+The roots are $r_3=-2a=-3$ and $a\pm\sqrt D=2,\ 1$. Check: $(X+3)(X-2)(X-1)=X^3-7X+6$.
+\end{example}
+
+\begin{example}[a repeated root]\label{ex:double}
+$X^3-3X+2$: $p=-3$, $q=2$, $s=1$, so $q/2s^3=1$, the boundary case:
+\begin{equation}\label{eq:ex2}
+  3\theta=\arccos1=0,\quad \theta=0,\quad a=s\cos0=1,\quad \sqrt D=\sqrt3\,s\sin0=0 .
+\end{equation}
+The roots are $r_3=-2a=-2$ and the double root $a\pm0=1$. Check: $(X+2)(X-1)^2=X^3-3X+2$.
+\end{example}
+
+\begin{example}[one real root and a complex pair]\label{ex:complex}
+$X^3-3X+52$: $p=-3$, $q=52$, $s=1$, so $q/2s^3=26>1$, and the substitution is $a=s\cosh t$ ($\sigma=+1$):
+\begin{equation}\label{eq:ex3}
+  3t=\arccosh26=3.9509,\quad t=1.3170,\quad a=\cosh t=2,\quad \eta=\sqrt3\,\sinh t=3 .
+\end{equation}
+The real root is $r_3=-2a=-4$ and the pair is $a\pm i\eta=2\pm3i$. Check: $(X+4)(X^2-4X+13)=X^3-3X+52$.
+When $p>0$ the sine-hyperbolic substitution is used instead. For $X^3+X-10$: $s=1/\sqrt3$, $q/2s^3=-15\sqrt3\approx-25.98$, and
+\begin{equation}\label{eq:ex4}
+  t=\tfrac13\arcsinh(-25.98)=-1.3170,\quad a=s\sinh t=-1,\quad \eta=\sqrt3\,s\cosh t=2 ,
+\end{equation}
+so $r_3=2$ and the pair is $-1\pm2i$. Check: $(X-2)(X^2+2X+5)=X^3+X-10$.
+\end{example}
+
+\emph{The bounds.} The quadratic fence came from writing $r^2$ as a linear expression and using $r^2\ge0$. For the cubic we remove the linear term by shifting to a critical point $c=\pm s$, which gives a pair of \emph{twin cubics} $u^3+3cu^2+Z_c=0$ with $Z_c=f(c)$. Together with the depressed form this gives brackets for every real root (Theorem~\ref{thm:brackets}); each fence is a place where a horizontal line at a critical or inflection level re-crosses the graph.
+
+\vet{Literature. The end formulas of Theorem~\ref{thm:solve} coincide with Vi\`ete's trigonometric solution and the hyperbolic solution of Holmes~\cite{Holmes}. Nickalls~\cite{Nickalls93} re-reads Cardano through the inflection point and turning points ($\delta=s$; the tangent at a turning point meets the curve again at $\mp2s$). Our route is root-first: the lifted circle and its gauge pencil, the hyperbola with the roots at its vertices, the master relations and the self-similar equation for $a$. Nickalls~\cite{Nickalls11} gives a bound for polynomials with all roots real, to be compared with Theorem~\ref{thm:brackets}(a); see also~\cite{Nickalls25}. Check the classical literature on coaxal systems for Proposition~\ref{prop:gauge}.}
+
+\medskip
+\noindent\textbf{Part I: the root-first parameterization.}
+\begin{itemize}
+\item \S\ref{sec:circle}: the root circle $(a,b,k)$, gauge freedom, the coaxal pencils, and the hyperbola $H$.
+\item \S\ref{sec:decomp}: reduction and the master relations.
+\item \S\ref{sec:solve}: the self-similar cubic, the forced substitution, and all three roots from one parameter.
+\end{itemize}
+\noindent\textbf{Part II: root bounds.}
+\begin{itemize}
+\item \S\ref{sec:fences}: twin cubics, three level identities, and the fence theorems.
+\item \S\ref{sec:brackets}: brackets for every real root, the squeeze, and Newton certificates.
+\item \S\ref{sec:complex}: complex roots.
+\item \S\ref{sec:eff}: efficiency, merits and limitations.
+\end{itemize}
+
+\subsection*{What is and is not claimed}
+The closed-form roots of Theorem~\ref{thm:solve} are those of Vi\`ete and Holmes. The claim is the root-first route to them and the geometry it exposes: the lifted circle, its gauge pencil, and the hyperbola $H$. The bounds of Part II are explicit brackets from one square root ($s$) and at most one cube root. They do not compete with the closed form, which needs $\arccos$ or $\arccosh$; they are certified, so they start Newton's method safely, and each has a picture.
+
+\subsection*{Notation}
+$f(x)=Ax^3+Bx^2+Cx+D_0$ with real coefficients and $A\neq0$. After the shift, $X^3+pX+q$, and we reuse $f$ for it. The root circle has centre $(a,k)$ and radius $b$; $D=b^2-k^2$, and $\eta=\sqrt{-D}$ when $D<0$. $s=\sqrt{|p|/3}$ (written $R$ in the author's earlier notes) and $F_0=-q/p$ for $p\neq0$. When $p<0$ the critical points are $X=\pm s$; in Part II a critical point is written $c$.
+
+% =====================================================================
+\part{The root-first parameterization}
+
+\section{The root circle and its lift}\label{sec:circle}
+Throughout, the plane of the graph of $f$ is read as the Argand plane: $x$ is the real part and $y$ the imaginary part.
+
+\begin{definition}[root circle]
+For real $a$, $b\ge0$ and $k$, the \emph{root circle} is
+\begin{equation}
+  \mathcal C(a,b,k):\quad (x-a)^2+(y-k)^2=b^2 ,
+\end{equation}
+with centre $(a,k)$ and radius $b$. Its \emph{signed half-split} is $D=b^2-k^2$, and its \emph{root triple} is $a+\sqrt D$, $a-\sqrt D$, $-2a$, with $\sqrt D=i\eta$, $\eta=\sqrt{k^2-b^2}$, when $D<0$.
+\end{definition}
+
+When $k=0$ the triple is $a\pm b$, $-2a$, the starting point above.
+
+\begin{proposition}[what the circle shows]\label{prop:circle}
+The power of the point $(a,0)$ with respect to $\mathcal C(a,b,k)$ is $k^2-b^2=-D$.
+\begin{enumerate}
+\item If $|k|<b$, the circle meets the real axis at $a\pm\sqrt D$. With $k=b\sin\vartheta$ the half-chord is $\sqrt D=b\cos\vartheta=k\cot\vartheta$.
+\item If $|k|=b$, the circle is tangent to the axis at $a$, the double root.
+\item If $|k|>b$, the circle misses the axis. The tangent segments from $(a,0)$ have length $\eta=\sqrt{k^2-b^2}$, and turning one onto the line $x=a$ gives the complex roots $a\pm i\eta$. With $k=b\cosh\psi$, $\eta=b\sinh\psi=k\tanh\psi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The power of $(a,0)$ is $(a-a)^2+(0-k)^2-b^2$. On $y=0$ the circle gives $(x-a)^2=b^2-k^2$. The tangent length from an outside point is the square root of its power. The parameterizations are $b^2-b^2\sin^2\vartheta=b^2\cos^2\vartheta$ and $b^2\cosh^2\psi-b^2=b^2\sinh^2\psi$.
+\end{proof}
+
+
+\subsection{Gauge freedom and the coaxal pencils}
+The roots depend on $(b,k)$ only through $D$. The lift is a gauge: it changes the picture, not the cubic.
+
+\begin{proposition}[gauge pencils]\label{prop:gauge}
+Fix $a$ and $D$. The root circles $\mathcal C(a,b,k)$ with $b^2-k^2=D$ form a coaxal pencil whose radical axis is the real axis.
+\begin{itemize}
+\item If $D>0$, every circle of the pencil passes through the real roots $a\pm\sqrt D$ (base points).
+\item If $D<0$, no circle meets the axis, and the two point-circles $b=0$, $k=\pm\eta$ are the complex roots $a\pm i\eta$ (limiting points).
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The power of a point $(x,0)$ is $(x-a)^2+k^2-b^2=(x-a)^2-D$, the same for every member, so the real axis is the radical axis. If $D>0$ this power vanishes at $a\pm\sqrt D$, which therefore lie on every member. If $D<0$, $b=0$ forces $k^2=-D=\eta^2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_gauge.pdf}
+\caption{Gauge freedom: root circles with the same $D=b^2-k^2$ encode the same roots; the graph of the cubic is in grey. (a) $X^3-3X+1$: the pencil through the real roots $r_1,r_2$; bold, $k=0$. (b) $X^3-3X+4$: the non-intersecting pencil whose limiting points are the complex roots $a\pm i\eta$.}
+\label{fig:gauge}
+\end{figure}
+
+So the roots are the invariant points of the gauge family, base points when real and limiting points when complex. The same holds for the root pair of a quadratic.
+
+\subsection{The hyperbola $H$ and the third root}
+\begin{proposition}[roots at the vertices]\label{prop:H}
+Let $H$ be the rectangular hyperbola $(x-a)^2-y^2=D$, centred at $(a,0)$ with asymptotes $y=\pm(x-a)$.
+\begin{itemize}
+\item If $D>0$, $H$ opens along the real axis, and its vertices are the real roots $a\pm\sqrt D$; they are also the base points of the gauge pencil.
+\item If $D<0$, $H$ opens along the line $x=a$, and its vertices $(a,\pm\eta)$ are the complex roots; they are also the limiting points of the gauge pencil.
+\item If $D=0$, $H$ degenerates to its asymptotes, which cross at the double root $a$.
+\end{itemize}
+In every case the third root is $r_3=-2a$, and the inflection point $X=0$, the centroid of the roots, divides the segment from $r_3$ to $a$ in the ratio $2:1$.
+\end{proposition}
+\begin{proof}
+The vertices of $(x-a)^2-y^2=D$ are $(a\pm\sqrt D,0)$ when $D>0$ and $(a,\pm\sqrt{-D})$ when $D<0$. For the ratio, $0-(-2a)=2a=2(a-0)$.
+\end{proof}
+
+The roots are not illustrated by these objects; they are their coordinates. Real roots lie on the real axis, complex roots on the line $x=a$, and $H$ turns through its asymptotes as $D$ changes sign (Figure~\ref{fig:objects}). The asymptotes are the $45^\circ$ lines of the quadratic paper's root plane~\cite{H2}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_objects.pdf}
+\caption{The roots as vertices of $H:(x-a)^2-y^2=D$, drawn with the graph of the cubic (grey). (a) $X^3-3X+1$, $D>0$: $H$ and the root circle with $k=0$ meet the real axis at $a\pm\sqrt D=1.532$, $0.347$; the third root is $-2a=-1.879$. (b) $X^3-3X+4$, $D<0$: the vertices of $H$ are $1.098\pm0.785i$; the real root is $-2.196$. (c) $X^3+3X-4$: vertices $-\tfrac12\pm1.936i$, real root $1$. Dashed: the asymptotes $y=\pm(x-a)$.}
+\label{fig:objects}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Reduction and the master relations}\label{sec:decomp}
+Put $x=X+h$ with $h=-B/3A$, the inflection point and the centroid of the roots. Then $f(x)/A=X^3+pX+q$ with
+\begin{equation}\label{eq:pq}
+  p=\frac{3AC-B^2}{3A^2},\qquad q=\frac{2B^3-9ABC+27A^2D_0}{27A^3}.
+\end{equation}
+A real cubic has a real root. Call it $r_3$ and set $a=-r_3/2$. The other two roots have centre $a$, so they are the root triple of some circle $\mathcal C(a,b,k)$.
+
+\begin{proposition}[master relations]\label{prop:vieta}
+The root triple of $\mathcal C(a,b,k)$ is the set of roots of $X^3+pX+q$ if and only if
+\begin{equation}\label{eq:vieta}
+  p=-(3a^2+b^2-k^2)=-(3a^2+D),\qquad q=2a(a^2-b^2+k^2)=2a(a^2-D).
+\end{equation}
+In particular the coefficients depend on $(b,k)$ only through $D$. The discriminant factors as
+\begin{equation}\label{eq:disc}
+  \Delta=-4p^3-27q^2=4D\,(9a^2-D)^2 ,
+\end{equation}
+so $\sgn\Delta=\sgn D$: three distinct real roots, a double root, or a complex pair, as the circle cuts, touches or misses the axis.
+\end{proposition}
+\begin{proof}
+The sum of the triple is $0$. Next,
+\begin{equation}
+  r_1r_2+r_3(r_1+r_2)=(a^2-D)-4a^2=-(3a^2+D)=p ,
+\end{equation}
+and $r_1r_2r_3=-2a(a^2-D)=-q$. For the discriminant, $r_1-r_2=2\sqrt D$, $r_1-r_3=3a+\sqrt D$ and $r_2-r_3=3a-\sqrt D$, so $\Delta=4D\big((3a+\sqrt D)(3a-\sqrt D)\big)^2$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{The circle, the sign of $D$ and the sign of $p$ sort every depressed cubic, $s=\sqrt{|p|/3}$.}\label{tab:classes}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+case & circle & condition & roots & substitution (Thm.~\ref{thm:solve}) \\
+\midrule
+I & cuts the axis & $D>0$ ($p<0$, $|q|<2s^3$) & three distinct real & $a=s\cos\theta$ \\
+II & tangent & $D=0$ ($p<0$, $|q|=2s^3$) & a double root & $a=\sqrt[3]{-q/2}$ \\
+III & floats & $D<0$, $p<0$ ($|q|>2s^3$) & one real, a pair & $a=\sigma s\cosh t$ \\
+IV & floats & $D<0$, $p=0$, $q\neq0$ & $-\sqrt[3]q$, $-\sqrt[3]q\,\omega^{\pm1}$ & $a=\tfrac12\sqrt[3]q$ \\
+V & floats & $D<0$, $p>0$ & one real, a pair & $a=s\sinh t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{The self-similar cubic and the forced substitution}\label{sec:solve}
+\begin{theorem}[self-similar reduction]\label{thm:selfsim}
+The centre $a$ satisfies
+\begin{equation}\label{eq:selfsim}
+  8a^3+2pa-q=0,\qquad\text{equivalently}\qquad a^3+\frac p4\,a-\frac q8=0 ,
+\end{equation}
+a scaled copy of $X^3+pX+q$. Given $a$, the half-split follows from the first master relation: $D=-p-3a^2$.
+\end{theorem}
+\begin{proof}
+Put $D=-p-3a^2$ into the second master relation: $q=2a(a^2+p+3a^2)=8a^3+2pa$.
+\end{proof}
+
+\begin{remark}[how forced is ``forced'']
+Equation~\eqref{eq:selfsim} is $f(-2a)=0$ divided by $-8$, so it restates that $r_3=-2a$ is a root. Its content is the scaling: $a$ obeys the same cubic as $X$, with $p\mapsto p/4$ and $q\mapsto-q/8$. Whatever removes the linear term of one removes it from the other, which is why the substitution below is determined rather than postulated. The point of working with $a$ rather than $X$ is that the master relations then hand over $\sqrt D$, and with it the other two roots, from the same parameter.
+\end{remark}
+
+\begin{theorem}[all three roots from one substitution]\label{thm:solve}
+Let $s=\sqrt{|p|/3}$.
+\begin{enumerate}
+\item[I.] $p<0$, $|q|\le2s^3$: put $a=s\cos\theta$. Then $\cos3\theta=q/2s^3$, $\sqrt D=\sqrt3\,s\sin\theta$, and the roots are
+\begin{equation}
+  a+\sqrt D=2s\cos(\theta-60^\circ),\qquad a-\sqrt D=2s\cos(\theta+60^\circ),\qquad -2a=-2s\cos\theta .
+\end{equation}
+\item[III.] $p<0$, $|q|>2s^3$: put $a=\sigma s\cosh t$, $\sigma=\sgn q$. Then $\cosh3t=|q|/2s^3$, $\eta=\sqrt3\,s\sinh t$, the real root is $-2\sigma s\cosh t$ and the pair is $\sigma s\cosh t\pm i\sqrt3\,s\sinh t$.
+\item[V.] $p>0$: put $a=s\sinh t$. Then $\sinh3t=q/2s^3$, $\eta=\sqrt3\,s\cosh t$, the real root is $-2s\sinh t$ and the pair is $s\sinh t\pm i\sqrt3\,s\cosh t$.
+\item[II, IV.] $D=0$: $p=-3a^2$, $q=-2a^3$, so $a=\sqrt[3]{-q/2}$ and the roots are $a,a,-2a$. $p=0$: $a=\tfrac12\sqrt[3]q$, $\eta=\sqrt3|a|$.
+\end{enumerate}
+The parameter is $\theta=\tfrac13\arccos(q/2s^3)$, $t=\tfrac13\arccosh(|q|/2s^3)$ or $t=\tfrac13\arcsinh(q/2s^3)$. The other two solutions $\theta-120^\circ$, $\theta-240^\circ$ of case I give the same roots with a different root in the slot $r_3=-2a$.
+\end{theorem}
+\begin{proof}
+Case I. Put $a=s\cos\theta$ into~\eqref{eq:selfsim} and use $\cos^3\theta=\tfrac14(\cos3\theta+3\cos\theta)$:
+\begin{equation}
+  \frac{s^3}{4}\cos3\theta+\cos\theta\cdot\underbrace{\frac{s(3s^2+p)}{4}}_{=\,0}=\frac q8 ,
+\end{equation}
+since $3s^2=-p$. Hence $\cos3\theta=q/2s^3$, which has a real solution exactly when $|q|\le2s^3$. Then $D=-p-3a^2=3s^2(1-\cos^2\theta)=3s^2\sin^2\theta$, and
+\begin{equation}
+  a\pm\sqrt D=2s\big(\tfrac12\cos\theta\pm\tfrac{\sqrt3}2\sin\theta\big)=2s\cos(\theta\mp60^\circ).
+\end{equation}
+Case III is the same computation with $\cosh^3t=\tfrac14(\cosh3t+3\cosh t)$: the $\cosh t$ term again has coefficient $s(3s^2+p)/4=0$, and $D=3s^2(1-\cosh^2t)=-3s^2\sinh^2t$. In case V, $3s^2=p$ and $\sinh^3t=\tfrac14(\sinh3t-3\sinh t)$, so the $\sinh t$ term has coefficient $s(p-3s^2)/4=0$, and $D=-p-3s^2\sinh^2t=-3s^2\cosh^2t$. Cases II and IV are immediate from~\eqref{eq:vieta}. Shifting $\theta$ by $120^\circ$ permutes the three values $2s\cos(\theta-60^\circ)$, $2s\cos(\theta+60^\circ)$, $2s\cos(\theta+180^\circ)$.
+\end{proof}
+
+\begin{corollary}[one form for every case]\label{cor:unified}
+The three roots are
+\begin{equation}
+  2s\cos\!\big(\theta+(2k+1)60^\circ\big),\qquad 2\sigma s\cosh\!\big(t+(2k+1)\tfrac{\pi i}3\big),\qquad 2s\sinh\!\big(t+(2k+1)\tfrac{\pi i}3\big),\qquad k=0,1,2,
+\end{equation}
+in cases I, III, V. Passing from I to III replaces $\cos$ by $\cosh$ and $\theta$ by $it$; the real substitution never needs complex cube roots.
+\end{corollary}
+\begin{proof}
+$2s\cosh(t\pm\tfrac{\pi i}3)=s\cosh t\pm i\sqrt3\,s\sinh t$ and $2s\cosh(t+\pi i)=-2s\cosh t$; similarly $2s\sinh(t\pm\tfrac{\pi i}3)=s\sinh t\pm i\sqrt3\,s\cosh t$ and $2s\sinh(t+\pi i)=-2s\sinh t$. Case I is Theorem~\ref{thm:solve}.
+\end{proof}
+
+\begin{remark}[the substitution as a circle and a hyperbola]
+Read in the coordinates $(\sqrt3\,a,\sqrt D)$, the first master relation is $(\sqrt3a)^2+(\sqrt D)^2=-p$: a circle of radius $\sqrt{-p}$ in case I. With $\eta$ in place of $\sqrt D$ it is the hyperbola $(\sqrt3a)^2-\eta^2=-p$ in case III and $\eta^2-(\sqrt3a)^2=p$ in case V. The substitutions of Theorem~\ref{thm:solve} are the standard parameterizations of these conics: $\cos^2+\sin^2=1$ absorbs $p$, and the triple-angle identity absorbs $q$. In terms of the root circle (Proposition~\ref{prop:circle}) this is $\sqrt3\,a=\sqrt{-p}\cos\alpha$, $k\cot\vartheta=\sqrt{-p}\sin\alpha$, with $\cos3\alpha=3\sqrt3\,q/2(-p)^{3/2}$, the form in which the substitution was first found.
+\end{remark}
+
+\begin{corollary}[Cardano's radicals]\label{cor:cardano}
+Writing the root $-2a$ as $u+v$ with $uv=-p/3$ gives $(u,v)=(-se^{i\theta},-se^{-i\theta})$, $(-\sigma se^{t},-\sigma se^{-t})$ and $(-se^{t},se^{-t})$ in cases I, III, V. In case I the radicals are complex while the roots are real (the \emph{casus irreducibilis}). The root-first substitution works in real arithmetic throughout.
+\end{corollary}
+
+\begin{example}
+$X^3-3X+1$: $s=1$, $\cos3\theta=\tfrac12$, $\theta=20^\circ$, $a=0.940$, $\sqrt D=0.592$, roots $1.532$, $0.347$, $-1.879$.
+$X^3-3X+4$: $\cosh3t=2$, $t=0.439$, $a=1.098$, $\eta=0.785$, real root $-2.196$.
+$X^3+3X-4$: $\sinh3t=-2$, $t=-0.481$, $a=-\tfrac12$, $\eta=1.936$, real root $1$.
+\end{example}
+
+\FloatBarrier
+% =====================================================================
+\part{Root bounds}
+Part II bounds the real roots without solving. The quadratic fence came from one observation: at a root, $r^2$ equals a linear expression, and a square is non-negative. For the cubic we first make that possible by removing the linear term.
+
+\section{Two reductions and three level identities}\label{sec:fences}
+\subsection{The twin cubics}
+\begin{proposition}[twin reduction]\label{prop:twin}
+If $B^2>3AC$, equivalently $p<0$, then $f$ has two critical points $c_\pm=\big(-B\pm\sqrt{B^2-3AC}\big)/3A$, and
+\begin{equation}
+  f(c+u)=Au^3+(3Ac+B)\,u^2+f(c)\qquad(c=c_\pm).
+\end{equation}
+In depressed coordinates $c=\pm s$, and the two \emph{twin cubics} are
+\begin{equation}\label{eq:twins}
+  u^3+3c\,u^2+Z_c=0,\qquad Z_c=f(c)=q-2c^3,\qquad c=\pm s .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taylor's formula at $c$ with $f'(c)=0$, together with $f''(c)/2=3Ac+B$ and $f'''/6=A$. In depressed coordinates $f'(X)=3X^2+p$ vanishes at $X=\pm s$, and $f(c)=c^3+pc+q=q-2c^3$ because $p=-3c^2$.
+\end{proof}
+
+In twin form, ``a square is non-negative'' applies directly. At a root, $u^2(u+3c)=-Z_c$, so $u+3c$ has the sign of $-Z_c$. This is the cubic version of the quadratic fence.
+
+\subsection{Three level identities}
+\begin{lemma}[level identities]\label{lem:levels}
+For every $X$,
+\begin{align}
+  f(X)-f(s)&=(X-s)^2(X+2s) && (p<0),\label{eq:Lp}\\
+  f(X)-f(-s)&=(X+s)^2(X-2s) && (p<0),\label{eq:Lm}\\
+  f(X)-f(0)&=X(X^2+p), \label{eq:L0}
+\end{align}
+and the tangent at the inflection point, $y=q+pX$, meets $y=0$ at $F_0=-q/p$. At a root, $f(X)=0$, so
+\begin{equation}\label{eq:gaps}
+  (X+2s)(X-s)^2=2s^3-q,\qquad (2s-X)(X+s)^2=q+2s^3,\qquad X^3=-p\,(X-F_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand: $(X\mp s)^2(X\pm2s)=X^3-3s^2X\pm2s^3=X^3+pX\pm2s^3$. The last identity in~\eqref{eq:gaps} is $X^3+pX+q=0$ rewritten.
+\end{proof}
+
+Read geometrically (Figure~\ref{fig:levels}): the horizontal tangent at the local minimum $s$ meets the graph again at $-2s$, the tangent at the local maximum $-s$ meets it again at $2s$, and the inflection level $y=q$ meets it at $0$ and $\pm\sqrt{-p}=\pm\sqrt3\,s$.
+In terms of the master relations, $\pm s$ is the largest $|a|$ allowed by $3a^2+D=3s^2$ with $D\ge0$, and $2s$ is the largest value of $a+\sqrt D$, attained at $a=\tfrac s2$, $\sqrt D=\tfrac{3s}{2}$ (the double root $-s,-s,2s$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_levels.pdf}
+\caption{(a) The fence points of Part II are where horizontal levels re-cross the graph: the critical levels $y=f(\pm s)$ at $\mp2s$, and the inflection level $y=q$ at $\pm\sqrt3 s$. The depressed fence $F_0$ is where the inflection tangent crosses $y=0$. (b) Level-1 brackets of Theorem~\ref{thm:brackets} (thick) and level-2 brackets of Proposition~\ref{prop:squeeze} (thin) for $X^3-3X+1$.}
+\label{fig:levels}
+\end{figure}
+
+\subsection{The fence theorems}
+\begin{theorem}[twin fences]\label{thm:twin}
+Let $p<0$, $c\in\{s,-s\}$ and $Z_c=q-2c^3$. Every real root $X$ of $X^3+pX+q$ satisfies:
+\begin{enumerate}
+\item \emph{(rational fence)} $Z_c\,(X+2c)\le0$, with strict inequality when $Z_c\neq0$;
+\item \emph{(gap identity)} $|X+2c|\,(X-c)^2=|Z_c|$;
+\item \emph{(cube-root fence)} $c\,\big((X-c)^3+Z_c\big)\le0$, that is,
+\begin{equation}
+  X\le s+\sqrt[3]{2s^3-q}\quad(c=s),\qquad X\ge-s-\sqrt[3]{2s^3+q}\quad(c=-s).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+With $u=X-c$, the root satisfies the twin cubic~\eqref{eq:twins}: $u^2(u+3c)=-Z_c$, and $u+3c=X+2c$. If $Z_c\neq0$ then $u\neq0$, so $X+2c$ has the sign of $-Z_c$. This gives (1), and (2) follows by taking absolute values. For (3), rearrange the twin cubic as $3c\,u^2=-(u^3+Z_c)$. The left side has the sign of $c$, or is zero.
+\end{proof}
+
+\begin{theorem}[depressed fences]\label{thm:dep}
+Let $p\neq0$ and $F_0=-q/p$. Every real root $X$ of $X^3+pX+q$ satisfies:
+\begin{enumerate}
+\item $p\,X(X-F_0)\le0$, with equality only if $X=0$, which happens iff $q=0$;
+\item \emph{(gap identity)} $|X-F_0|=|X|^3/|p|$;
+\item if $q\neq0$: a root with $\sgn X=\sgn q$ has $X^2<-p$, and a root with $\sgn X=-\sgn q$ has $X^2>-p$. If $p>0$, every real root has $\sgn X=-\sgn q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Multiply $X^3=-p(X-F_0)$ by $X$ to get $X^4=-pX(X-F_0)\ge0$; this gives (1), and taking absolute values in $X^3=-p(X-F_0)$ gives (2). For (3), $X(X^2+p)=-q$ by~\eqref{eq:L0}, so $\sgn\big(X(X^2+p)\big)=-\sgn q$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:dep}(1) is the even-power argument applied to the depressed form. It is weak when $p<0$, where it only excludes the interval between $0$ and $F_0$. That is exactly what the middle root needs (Theorem~\ref{thm:brackets}). When $p>0$ there are no twins, and Theorem~\ref{thm:dep} traps the single root between $0$ and $F_0$. As in the quadratic, $F_0$ is the Newton step from $X=0$, and $f(F_0)=F_0^3$ is the cubic analogue of $f(F)=AF^2$.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\section{Brackets for every real root}\label{sec:brackets}
+Replacing $X$ by $-X$ replaces $q$ by $-q$, so we state the brackets for $q\ge0$.
+
+\begin{theorem}[brackets]\label{thm:brackets}
+Let $q\ge0$, $s=\sqrt{|p|/3}$ and $F_0=-q/p$.
+\begin{enumerate}
+\item[(a)] $p<0$, $q\le2s^3$ (three real roots $r_{\rm lo}\le r_{\rm mid}\le r_{\rm hi}$):
+\begin{equation}
+  r_{\rm lo}\in[-2s,\,-\sqrt3\,s],\qquad r_{\rm mid}\in\big[F_0,\,F_0+\tfrac s3\big],\qquad r_{\rm hi}\in\big[s,\,\min(\sqrt3\,s,\ s+\sqrt[3]{2s^3-q})\big].
+\end{equation}
+\item[(b)] $p<0$, $q>2s^3$ (one real root $r$):
+\begin{equation}
+  \max\big(-s-\sqrt[3]{q+2s^3},\ -\sqrt[3]{4q}\big)\ \le\ r\ \le\ \min\big(-2s,\ s-\sqrt[3]{q-2s^3}\big).
+\end{equation}
+\item[(c)] $p=0$: $r=-\sqrt[3]q$.
+\item[(d)] $p>0$, $q>0$ (one real root $r$):
+\begin{equation}
+  -\min\Big(\sqrt[3]q,\ \frac qp\Big)\ \le\ r\ \le\ -\frac{q}{q^{2/3}+p}.
+\end{equation}
+\end{enumerate}
+In (a) every endpoint is attained: at $q=0$ (roots $-\sqrt3 s,0,\sqrt3 s$) or at $q=2s^3$ (roots $-2s,s,s$).
+\end{theorem}
+\begin{proof}
+(a) Since $f(-s)=q+2s^3>0>q-2s^3=f(s)$ and $f$ is strictly decreasing on $[-s,s]$, the roots are separated by the critical points: $r_{\rm lo}<-s$, $r_{\rm mid}\in[-s,s]$ and $r_{\rm hi}\ge s$. If $q=2s^3$ the double root at $s$ is $r_{\rm mid}=r_{\rm hi}$.
+\begin{itemize}
+\item \emph{Lowest root.} Theorem~\ref{thm:twin}(1) with $c=s$ and $Z_s=q-2s^3\le0$ gives $r_{\rm lo}\ge-2s$. Since $r_{\rm lo}<0$, Theorem~\ref{thm:dep}(3) gives $r_{\rm lo}^2\ge3s^2$.
+\item \emph{Middle root.} $f(0)=q\ge0\ge f(s)$, so $r_{\rm mid}\in[0,s]$. Theorem~\ref{thm:dep}(1) with $p<0$ gives $r_{\rm mid}(r_{\rm mid}-F_0)\ge0$, hence $r_{\rm mid}\ge F_0$. Theorem~\ref{thm:dep}(2) gives $r_{\rm mid}-F_0=r_{\rm mid}^3/3s^2\le s/3$.
+\item \emph{Highest root.} $r_{\rm hi}\ge s$. Theorem~\ref{thm:dep}(3) with $r_{\rm hi}>0$ gives $r_{\rm hi}^2\le3s^2$, and Theorem~\ref{thm:twin}(3) with $c=s$ gives the cube-root bound.
+\end{itemize}
+(b) Here $Z_s=q-2s^3>0$, so Theorem~\ref{thm:twin}(1) gives $r<-2s$. Theorem~\ref{thm:twin}(3) gives the two cube-root bounds, and Theorem~\ref{thm:complex} gives $|r|\le\sqrt[3]{4q}$.
+(d) By Theorem~\ref{thm:dep}(1) with $p>0$, $r$ lies between $0$ and $F_0=-q/p<0$. From $|r|(r^2+p)=q$: first $|r|^3<q$, and then $|r|=q/(r^2+p)>q/(q^{2/3}+p)$.
+\end{proof}
+
+\begin{remark}
+In (a) the brackets have widths at most $(2-\sqrt3)s\approx0.27s$, $s/3$ and $(\sqrt3-1)s\approx0.73s$. The bracket for the middle root, $[F_0,F_0+\tfrac s3]$, is rational in $p$ and $q$ apart from $s$. Its lower end is the Newton step from the inflection point.
+\end{remark}
+
+\subsection{Tightening}
+\begin{proposition}[squeeze]\label{prop:squeeze}
+In case (a) of Theorem~\ref{thm:brackets}, define
+\begin{equation}
+  m_{\rm lo}(X)=-2s+\frac{2s^3-q}{(X-s)^2},\qquad m_{\rm mid}(X)=F_0+\frac{X^3}{3s^2},\qquad m_{\rm hi}(X)=2s-\frac{q+2s^3}{(X+s)^2}.
+\end{equation}
+Each map is increasing on its root's bracket and has that root as a fixed point. Hence if $r\in[L,U]$, then $r\in[m(L),m(U)]$. Starting from the brackets of Theorem~\ref{thm:brackets} and intersecting at each step gives nested brackets, rational in $s$ and $q$. Near the root the widths shrink by the factor $m'(r)$:
+\begin{equation}
+  m_{\rm lo}'(r)=\frac{2(r+2s)}{s-r}\le3\sqrt3-5\approx0.196,\qquad m_{\rm mid}'(r)=\frac{r^2}{s^2},\qquad m_{\rm hi}'(r)=\frac{2(2s-r)}{r+s}\le1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The fixed-point property is~\eqref{eq:gaps}. $m_{\rm lo}$ is increasing for $X<s$ because $2s^3-q\ge0$. $m_{\rm mid}$ is increasing everywhere. $m_{\rm hi}$ is increasing for $X>-s$ because $q+2s^3\ge0$. If $L\le r\le U$ then $m(L)\le m(r)=r\le m(U)$. For the derivatives, substitute~\eqref{eq:gaps} into $m'$. The bound for $m_{\rm lo}'$ uses $r\in[-2s,-\sqrt3 s]$, and $m_{\rm hi}'\le1$ uses $r\ge s$.
+\end{proof}
+
+For $X^3-3X+1$, one step gives $[-1.889,-1.866]$, $[0.346,0.432]$ and $[1.250,1.598]$, around the roots $-1.879$, $0.347$, $1.532$ (Figure~\ref{fig:levels}b). The middle and highest roots converge slowly near the double root $q=2s^3$, where $m'\to1$. This is the same weakness as the quadratic fence.
+
+\begin{proposition}[Newton certificates]\label{prop:newton}
+Newton's method converges monotonically to the root from each of these starting points:
+\begin{itemize}
+\item $r_{\rm lo}$ from $-2s$;
+\item $r_{\rm mid}$ from $F_0$;
+\item $r_{\rm hi}$ from the upper end of its bracket;
+\item in case (b) of Theorem~\ref{thm:brackets}, from the lower end;
+\item in case (d), from the lower end.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+On the interval between each start $x_0$ and its root, $f'$ and $f''$ keep constant signs and $f(x_0)f''(x_0)\ge0$, which is Fourier's condition:
+\begin{itemize}
+\item at $-2s$: $f=q-2s^3\le0$ and $f''<0$;
+\item at $F_0$: $f=F_0^3\ge0$, $f''=6F_0\ge0$, and $f'<0$ on $[F_0,s)$;
+\item at the upper end of the $r_{\rm hi}$ bracket: $f\ge0$ and $f',f''>0$;
+\item in cases (b) and (d): $f\le0$ and $f''<0$, with $f'>0$, at the lower end.
+\end{itemize}
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_onereal.pdf}
+\caption{One real root. (a) $X^3-3X+4$: the level $y=f(s)$ re-crosses at $-2s$, so $r<-2s$. The annulus gives $r\ge-\sqrt[3]{4|q|}$, and the bracket $[-2.52,-2]$ contains $r=-2.196$. (b) $X^3+3X-4$: the inflection tangent crosses $y=0$ at $F_0=4/3$, and $r=1$ lies in $[0.725,\,4/3]$.}
+\label{fig:onereal}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Complex roots}\label{sec:complex}
+\begin{theorem}[complex pair]\label{thm:complex}
+Suppose $X^3+pX+q$ has one real root $r$ and a conjugate pair $z,\bar z$, and $q\neq0$. Then
+\begin{enumerate}
+\item $\Ree z=-r/2$ and $|z|^2=r^2+p=-q/r$;
+\item $|r|\le\sqrt[3]{4|q|}$ and $|z|\ge\sqrt[3]{|q|/2}$, with equality only in the limit $\eta\to0$ (a double root);
+\item if $r\in[L,U]$ with $U<0$, then $U^2+p\le|z|^2\le L^2+p$. For $L>0$, swap the roles of $L$ and $U$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $z=a+i\eta$ with $a=-r/2$. By~\eqref{eq:vieta}, $a^2+\eta^2=a^2-D=4a^2+p=r^2+p$, and $r|z|^2=-q$ by Vieta.
+(2) $|q|=|r|\,|z|^2=2|a|(a^2+\eta^2)\ge2|a|^3=|r|^3/4$. Also $|a|\le|z|$, so $|q|\le2|z|^3$.
+(3) $|z|^2=r^2+p$ is monotone in $|r|$.
+\end{proof}
+
+\begin{remark}
+The pair $z,\bar z$ are the roots of the residual quadratic $Z^2+rZ+(r^2+p)$. With $r$ bracketed, Theorems~1 and~2 of~\cite{H2} apply to this quadratic and give a certified annulus for $z$. Here $a$ plays the role of $V_x$, and $|z|$ is the radius of its Vieta circle. Figure~\ref{fig:argand} shows the pair circle and the annulus.
+\end{remark}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_argand.pdf}
+\caption{The complex pair in the Argand plane: $a\pm i\eta$ are the vertices of $H$, the real root is $-2a$, and the centroid is $0$. Solid: the pair circle $|z|^2=r^2+p$. Dashed and dotted: the annulus of Theorem~\ref{thm:complex}, $|r|\le\sqrt[3]{4|q|}$ and $|z|\ge\sqrt[3]{|q|/2}$. (a) $X^3-3X+4$. (b) $X^3+3X-4$, where $|z|=2$.}
+\label{fig:argand}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Efficiency, merits and limitations}\label{sec:eff}
+The parameters $\theta$ and $t$ of Theorem~\ref{thm:solve} give the efficiency of the brackets in closed form. Table~\ref{tab:eff} lists the worst cases, found by sweeping the parameter with the code in the repository.\vet{Re-derive the suprema analytically.}
+
+\begin{table}[h]
+\centering
+\caption{Bracket efficiency (Theorem~\ref{thm:brackets}, level 1).}\label{tab:eff}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+class & measure & behaviour \\
+\midrule
+three real, $\varphi\in[0^\circ,60^\circ]$ & width / $s$ & $\le0.27$ (lowest), $\le\tfrac13$ (middle), $\le0.73$ (highest) \\
+one real, $p<0$, $t>0$ & width / $|r|$ & $\to0$ as $t\to0$ and $t\to\infty$; worst $\approx0.63$ at $t\approx1.12$ \\
+one real, $p>0$ & width / $|r|$ & $\to0$ as $t\to0$ and $t\to\infty$; worst $\approx0.73$ at $t\approx0.56$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \emph{Merits.} The brackets are explicit, certified and elementary, and each fence has a picture: a level line re-crossing the graph. For one real root they are asymptotically sharp at both ends of the trace. The squeeze is rational in $s$ and $q$, and every bracket end is a monotone Newton start.
+\item \emph{Limitations.} Unlike the quadratic Theorem~1, the cubic brackets need one square root ($s$) and, in places, a cube root. Near a double root the middle and highest brackets tighten slowly. The end formulas of Theorem~\ref{thm:solve} are classical, and the critical-point separation of roots is Rolle's theorem.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Summary and outlook}
+Part I started from the root circle $\mathcal C(a,b,k)$. Its lift $k$ is a gauge: only $D=b^2-k^2$ matters, the circle cuts, touches or misses the axis as the roots are real, double or complex, and at fixed $D$ the circles form a coaxal pencil with the roots as base or limiting points. The master relations give a self-similar equation for the centre $a$, the forced substitution solves it, and the same parameter returns $\sqrt D$ or $\eta$, so all three roots come at once in real arithmetic.
+Part II applied the quadratic's ``a square is non-negative'' fence to the twin cubics and to the depressed form. Every real root gets a bracket, the brackets tighten, and they start Newton safely.
+\todo{Compare Theorem~\ref{thm:brackets}(a) with~\cite{Nickalls11}; analytic suprema for Table~\ref{tab:eff}; squeeze for the one-real-root cases.}
+
+% ---------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{H2} N.~Herling, Vieta conditions and a real $(a,b)$ parameterization: bounding real and complex quadratic roots, preprint (companion paper).
+\bibitem{Holmes} G.~C.~Holmes, The use of hyperbolic cosines in solving cubic polynomials, \emph{Math.\ Gaz.} \textbf{86} (2002) 473--477.
+\bibitem{Nickalls93} R.~W.~D.~Nickalls, A new approach to solving the cubic: Cardan's solution revealed, \emph{Math.\ Gaz.} \textbf{77} (1993) 354--359.
+\bibitem{Nickalls11} R.~W.~D.~Nickalls, A new bound for polynomials when all the roots are real, \emph{Math.\ Gaz.} \textbf{95} (2011) 520--526.
+\bibitem{Nickalls25} R.~W.~D.~Nickalls, Complex roots of the cubic are associated with vector plane rotation, \emph{Math.\ Gaz.} (2025). \vet{volume and pages}
+\end{thebibliography}
+
+\end{document}

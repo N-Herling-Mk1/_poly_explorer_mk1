@@ -1,0 +1,61 @@
+% The fences of Part II are where three horizontal levels re-cross the graph.  y = X^3 - 3X + 1 (s = 1, q = 1).
+%   level y = f(s)  = q - 2s^3 = -1 : tangent at X = s, re-crosses at X = -2s   (twin fence, k = +s)
+%   level y = f(-s) = q + 2s^3 =  3 : tangent at X = -s, re-crosses at X = 2s   (twin fence, k = -s)
+%   level y = f(0)  = q        =  1 : crosses at X = 0, +/- sqrt3 s             (X^2 + p = -q/X)
+%   inflection tangent y = q + pX meets y = 0 at F0 = -q/p = 1/3                (depressed fence)
+% (b) level-1 brackets (thick) and level-2 brackets (thin) from Theorem 5 / Proposition 8.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[graph, name=pa, width=12.5cm, height=7.2cm, xmin=-2.45, xmax=2.45, ymin=-1.6, ymax=3.7,
+  xtick={-2,-1,1,2}, xticklabels={$-2s$,$-s$,$s$,$2s$}, ytick=\empty,
+  title={(a) $y=X^3-3X+1$}, title style={font=\small}]
+  \addplot[level, domain=-2.45:2.45] {-1};
+  \addplot[level, domain=-2.45:2.45] {3};
+  \addplot[level, dash pattern=on 4pt off 2pt, domain=-2.45:2.45] {1};
+  \addplot[fenceC, line width=0.9pt, domain=-0.62:0.36] {1-3*x};
+  \addplot[cub, domain=-2.3:2.25] {x^3-3*x+1};
+  \node[bpt, inner sep=1.3pt] at (axis cs:-2,-1) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:1,-1) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:-1,3) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:2,3) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:0,1) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:-1.7320508,1) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:1.7320508,1) {};
+  \draw[fence] (axis cs:-2,-1) -- (axis cs:-2,0);
+  \draw[fence] (axis cs:2,3) -- (axis cs:2,0);
+  \draw[fence, dash pattern=on 1.5pt off 1.5pt] (axis cs:-1.7320508,1) -- (axis cs:-1.7320508,0);
+  \draw[fence, dash pattern=on 1.5pt off 1.5pt] (axis cs:1.7320508,1) -- (axis cs:1.7320508,0);
+  \node[rpt, fill=fenceC] at (axis cs:0.3333,0) {};
+  \node[ppt, inner sep=1.4pt] at (axis cs:-1.87939,0) {};
+  \node[ppt, inner sep=1.4pt] at (axis cs:0.34730,0) {};
+  \node[ppt, inner sep=1.4pt] at (axis cs:1.53209,0) {};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:1.05,-1.25) {$y=f(s)$: tangent at $s$, meets again at $-2s$};
+  \node[lab, font=\scriptsize, anchor=east] at (axis cs:-1.05,3.3) {$y=f(-s)$: tangent at $-s$, meets again at $2s$};
+  \node[lab, font=\scriptsize, anchor=south east] at (axis cs:-1.78,1.05) {$y=q$: $X=0,\ \pm\sqrt3 s$};
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:0.36,-0.03) {$F_0=-q/p$};
+  \node[lab, font=\scriptsize, anchor=west, text=fenceC] at (axis cs:-0.5,2.6) {inflection tangent $y=q+pX$};
+\end{axis}
+\begin{axis}[name=pb, at={($(pa.south)+(0,-1.25cm)$)}, anchor=north, width=12.5cm, height=3.3cm,
+  xmin=-2.45, xmax=2.45, ymin=-1.15, ymax=0.9, axis y line=none, axis x line=middle, xlabel={$X$},
+  xtick={-2,-1.7320508,0.3333,0.6667,1,1.7320508,2}, xticklabels={}, title={(b) level-1 (thick) and level-2 (thin) brackets}, title style={font=\small}]
+  \draw[brk, ellR] (axis cs:-2,0.35) -- (axis cs:-1.7320508,0.35);
+  \draw[brk, ellR] (axis cs:0.3333,0.35) -- (axis cs:0.6667,0.35);
+  \draw[brk, ellR] (axis cs:1,0.35) -- (axis cs:1.7320508,0.35);
+  \draw[line width=0.8pt, black] (axis cs:-1.8889,0.6) -- (axis cs:-1.8660,0.6);
+  \draw[line width=0.8pt, black] (axis cs:0.3457,0.6) -- (axis cs:0.4321,0.6);
+  \draw[line width=0.8pt, black] (axis cs:1.25,0.6) -- (axis cs:1.5981,0.6);
+  \node[ppt, inner sep=1.4pt] at (axis cs:-1.87939,0) {};
+  \node[ppt, inner sep=1.4pt] at (axis cs:0.34730,0) {};
+  \node[ppt, inner sep=1.4pt] at (axis cs:1.53209,0) {};
+  \node[font=\scriptsize, anchor=north] at (axis cs:-2,-0.1) {$-2s$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:-1.7320508,-0.55) {$-\sqrt3 s$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:0.3333,-0.1) {$F_0$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:0.6667,-0.55) {$F_0+\tfrac s3$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:1,-0.1) {$s$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:1.7320508,-0.1) {$\sqrt3 s$};
+  \node[font=\scriptsize, anchor=north] at (axis cs:2,-0.55) {$2s$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

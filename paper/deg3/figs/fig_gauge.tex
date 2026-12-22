@@ -1,0 +1,40 @@
+% Gauge freedom: the circle (x-a)^2 + (y-k)^2 = rho^2 meets y = 0 at a +/- sqrt(rho^2 - k^2), so the cubic fixes only
+% D = b^2 - k^2 (b = radius).  Graph of the cubic drawn underneath (grey).  At fixed D the circles form a coaxal pencil with radical axis y = 0:
+% (a) D > 0 (X^3-3X+1): every circle passes through r1 = 0.347, r2 = 1.532 (base points);
+% (b) D < 0 (X^3-3X+4): no circle meets the axis; the point circles (rho = 0, k = +/- eta) are the complex roots
+%     a +/- i eta = 1.098 +/- 0.785 i (limiting points).
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[graph, axis equal image, name=pa, width=7.4cm, xmin=-1.3, xmax=3.2, ymin=-2.1, ymax=2.1,
+  xtick=\empty, ytick=\empty, title={(a) $D>0$: circles through $r_1,r_2$}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, black!40, domain=-1.3:2.15] {x^3-3*x+1};
+  \addplot[ell, domain=0:360] ({0.93969+sqrt(0.35094+1.44)*cos(x)},{1.2+sqrt(0.35094+1.44)*sin(x)});
+  \addplot[ell, domain=0:360] ({0.93969+sqrt(0.35094+0.36)*cos(x)},{0.6+sqrt(0.35094+0.36)*sin(x)});
+  \addplot[ell, line width=1.6pt, domain=0:360] ({0.93969+0.59240*cos(x)},{0.59240*sin(x)});
+  \addplot[ell, domain=0:360] ({0.93969+sqrt(0.35094+0.36)*cos(x)},{-0.6+sqrt(0.35094+0.36)*sin(x)});
+  \addplot[ell, domain=0:360] ({0.93969+sqrt(0.35094+1.44)*cos(x)},{-1.2+sqrt(0.35094+1.44)*sin(x)});
+  \draw[guide] (axis cs:0.93969,-2.1) -- (axis cs:0.93969,2.1);
+  \node[rpt] at (axis cs:1.53209,0) {}; \node[rpt] at (axis cs:0.34730,0) {};
+  \node[lab, font=\scriptsize, anchor=north east] at (axis cs:0.33,-0.04) {$r_2$};
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:1.55,-0.04) {$r_1$};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:0.97,1.95) {$x=a$};
+\end{axis}
+\begin{axis}[graph, axis equal image, name=pb, at={($(pa.east)+(0.9cm,0)$)}, anchor=west, width=7.4cm,
+  xmin=-1.1, xmax=3.3, ymin=-2.4, ymax=2.4, xtick=\empty, ytick=\empty,
+  title={(b) $D<0$: limiting points $a\pm i\eta$}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, black!40, domain=-1.1:1.9] {x^3-3*x+4};
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(0.9025-0.61623)*cos(x)},{0.95+sqrt(0.9025-0.61623)*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(1.44-0.61623)*cos(x)},{1.2+sqrt(1.44-0.61623)*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(2.89-0.61623)*cos(x)},{1.7+sqrt(2.89-0.61623)*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(0.9025-0.61623)*cos(x)},{-0.95+sqrt(0.9025-0.61623)*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(1.44-0.61623)*cos(x)},{-1.2+sqrt(1.44-0.61623)*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.09791+sqrt(2.89-0.61623)*cos(x)},{-1.7+sqrt(2.89-0.61623)*sin(x)});
+  \draw[guide] (axis cs:1.09791,-2.4) -- (axis cs:1.09791,2.4);
+  \node[cpt] at (axis cs:1.09791,0.785) {}; \node[cpt] at (axis cs:1.09791,-0.785) {};
+  \node[lab, font=\scriptsize, anchor=east] at (axis cs:1.0,0.785) {$a+i\eta$};
+  \node[lab, font=\scriptsize, anchor=east] at (axis cs:1.0,-0.785) {$a-i\eta$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

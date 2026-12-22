@@ -1,0 +1,79 @@
+% level sets of the Vieta product in the (a,b) parameter plane, rho = sqrt|C/A| = 1,
+% with their circular / hyperbolic traces and identities.
+%   circle      a = rho cos(theta),  beta = rho sin(theta):  cos^2 + sin^2 = 1  ->  a^2 + beta^2 = C/A,  r = rho e^{+/- i theta}
+%   E-W hyp.    a = rho cosh t,      b = rho sinh t:         cosh^2 - sinh^2 = 1 -> a^2 - b^2 = C/A,   r = a +/- b = rho e^{+/- t}
+%   N-S hyp.    a = rho sinh s,      b = rho cosh s:         b^2 - a^2 = -C/A,    r = rho e^{s}, -rho e^{-s}
+% Shaded sectors: theta/2 at (3/5, 4/5) [5x^2-6x+5] and t/2 at (5/4, 3/4) [2x^2-5x+2], t = ln 2.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\pgfmathsetmacro{\th}{atan2(0.8,0.6)}
+\pgfmathsetmacro{\tt}{ln(2)}
+\begin{axis}[chart, name=ax, width=9.6cm,
+  xmin=-2.7, xmax=2.7, ymin=-2.7, ymax=2.7,
+  xtick={-2,2}, ytick={-2,2},
+  legend style={at={(1.04,1.0)}, anchor=north west, font=\small, draw=black!30, cells={anchor=west}, row sep=2pt},
+  legend cell align=left]
+  % sectors (drawn first)
+  \fill[circC!22] (axis cs:0,0) -- plot[domain=0:\th, samples=60] ({cos(\x)},{sin(\x)}) -- cycle;
+  \fill[hypEW!25] (axis cs:0,0) -- plot[domain=0:\tt, samples=60] ({cosh(\x)},{sinh(\x)}) -- cycle;
+  % C/A = +1
+  \addplot[circ, domain=0:360] ({cos(x)},{sin(x)});
+  \addlegendentry{$a^2+\beta^2=C/A$: \ conjugate pair $a\pm i\beta$}
+  \addplot[hew, domain=-1.75:1.75] ({cosh(x)},{sinh(x)});
+  \addlegendentry{$a^2-b^2=C/A$: \ same-sign real pair $a\pm b$}
+  \addplot[hew, domain=-1.75:1.75, forget plot] ({-cosh(x)},{sinh(x)});
+  % C/A = -1
+  \addplot[hns, domain=-1.75:1.75] ({sinh(x)},{cosh(x)});
+  \addlegendentry{$b^2-a^2=-C/A$: \ opposite-sign real pair}
+  \addplot[hns, domain=-1.75:1.75, forget plot] ({sinh(x)},{-cosh(x)});
+  % C = 0 and Delta = 0
+  \addplot[cone, domain=-2.7:2.7] {x};
+  \addlegendentry{$b=\pm a$: \ $C=0$ (a root is $0$)}
+  \addplot[cone, domain=-2.7:2.7, forget plot] {-x};
+  \addplot[spine, domain=-2.7:2.7] {0};
+  \addlegendentry{$b=0$: \ $\Delta=0$ (double root)}
+  % hyperbolic trace: ticks at t = +/-0.5, +/-1, +/-1.5 on the right E-W branch
+  \foreach \t in {-1.5,-1,-0.5,0.5,1,1.5} {
+    \edef\tmp{\noexpand\node[circle, fill=hypEW, inner sep=1.1pt] at (axis cs:{cosh(\t)},{sinh(\t)}) {};}\tmp }
+  \node[font=\scriptsize, text=hypEW!80!black, anchor=west] at (axis cs:{cosh(1)+0.05},{sinh(1)}) {$t=1$};
+  \node[font=\scriptsize, text=hypEW!80!black, anchor=west] at (axis cs:{cosh(-1)+0.05},{sinh(-1)}) {$t=-1$};
+  % circular trace: ticks every 30 degrees
+  \foreach \a in {30,60,90,120,150,210,240,270,300,330} {
+    \edef\tmp{\noexpand\node[circle, fill=circC, inner sep=0.9pt] at (axis cs:{cos(\a)},{sin(\a)}) {};}\tmp }
+  % N-S trace: ticks at s = +/-1
+  \foreach \s in {-1,1} {
+    \edef\tmp{\noexpand\node[circle, fill=hypNS, inner sep=1.0pt] at (axis cs:{sinh(\s)},{cosh(\s)}) {};}\tmp
+    \edef\tmp{\noexpand\node[circle, fill=hypNS, inner sep=1.0pt] at (axis cs:{sinh(\s)},{-cosh(\s)}) {};}\tmp }
+  % example points and sector radii
+  \draw[black!65, line width=0.5pt] (axis cs:0,0) -- (axis cs:0.6,0.8);
+  \draw[black!65, line width=0.5pt] (axis cs:0,0) -- (axis cs:1.25,0.75);
+  \node[ppt] at (axis cs:0.6,0.8) {};
+  \node[ppt] at (axis cs:1.25,0.75) {};
+  \node[font=\scriptsize] at (axis cs:0.36,0.2) {$\tfrac{\theta}{2}$};
+  \node[font=\scriptsize] at (axis cs:0.93,0.24) {$\tfrac{t}{2}$};
+  \node[lab, anchor=south east, font=\scriptsize] at (axis cs:0.56,0.84) {$(\cos\theta,\sin\theta)$};
+  \node[lab, anchor=north west, font=\scriptsize] at (axis cs:1.29,0.7) {$(\cosh t,\sinh t)$};
+  % branch points
+  \node[bpt] at (axis cs: 1,0) {};
+  \node[bpt] at (axis cs:-1,0) {};
+  \node[lab, anchor=north west, font=\scriptsize] at (axis cs: 1.04,-0.06) {$+\sqrt{C/A}$};
+  \node[lab, anchor=north east, font=\scriptsize] at (axis cs:-1.04,-0.06) {$-\sqrt{C/A}$};
+\end{axis}
+% identity panel
+\node[anchor=north west, draw=black!30, inner sep=5pt, font=\small, align=left]
+  at ([xshift=0.95cm, yshift=-3.55cm]ax.north east) {%
+  \textbf{Traces and identities} \ ($\rho=\sqrt{|C/A|}$)\\[4pt]
+  \textcolor{circC}{circle:} \ $a=\rho\cos\theta,\ \ \beta=\rho\sin\theta$\\
+  \quad $\cos^2\theta+\sin^2\theta=1\ \Longleftrightarrow\ a^2+\beta^2=\dfrac CA$\\
+  \quad $r_{1,2}=a\pm i\beta=\rho\,e^{\pm i\theta}$\\[4pt]
+  \textcolor{hypEW!85!black}{E--W hyperbola:} \ $a=\rho\cosh t,\ \ b=\rho\sinh t$\\
+  \quad $\cosh^2t-\sinh^2t=1\ \Longleftrightarrow\ a^2-b^2=\dfrac CA$\\
+  \quad $r_{1,2}=a\pm b=\rho\,e^{\pm t}$\\[4pt]
+  \textcolor{hypNS}{N--S hyperbola:} \ $a=\rho\sinh s,\ \ b=\rho\cosh s$\\
+  \quad $r_{1,2}=a\pm b=\rho\,e^{s},\ -\rho\,e^{-s}$\\[4pt]
+  \textbf{trace} \ $r_1+r_2=2a=-\dfrac BA$: \ \ $\cosh t$ or $\cos\theta=\dfrac{|V_x|}{\rho}=\dfrac{1}{2\sqrt{\varepsilon}}$\\[2pt]
+  \textbf{sectors:} \ area $\tfrac{\theta}{2}$ and $\tfrac{t}{2}$ (for $\rho=1$)};
+\end{tikzpicture}
+\end{document}

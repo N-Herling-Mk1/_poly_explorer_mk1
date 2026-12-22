@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>_poly_explorer_mk1 · root geometry for deg(2) and deg(3)</title>
+<meta name="description" content="Interactive notes and a working paper on root bounds and a real (a,b) parameterization of polynomial roots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-boot="fonts,katex">
+<div id="bootbar"></div>
+<nav class="topnav">
+  <a class="brand" href="index.html">_POLY_EXPLORER<b>_MK1</b></a>
+  <a class="nl" href="deg2.html">DEG(2)</a>
+  <a class="nl" href="paper.html">PAPER · DEG(2)</a>
+  <a class="nl" href="paper.html#deg3">PAPER · DEG(3)</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="kicker">ROOT GEOMETRY · WORKING NOTES + PAPER</div>
+  <h1>Posit the roots.<br><span class="r">Read Vieta in the Argand plane.</span></h1>
+  <p class="lede">Write a quadratic's roots as $a\pm b$. Vieta's conditions become $a=V_x$ and $a^2-b^2=C/A$, and in the Argand plane the second one is a statement about a single circle, $|z|=\sqrt{|C/A|}$.
+  Every root class is constructed from that circle, and two root bounds follow: a <b>fence</b> on the real line and an <b>annulus</b> in the Argand plane.
+  The cubic keeps $a\pm b$, adds $r_3=-2a$, and draws a lifted root circle $(x-a)^2+(y-k)^2=b^2$ over its graph.</p>
+</header>
+
+<div class="cards">
+  <a class="card" href="deg2.html">
+    <div class="ck">LIVE · DEG(2)</div>
+    <h3>Quadratic: Vieta decomposition, the (a,b) root plane, and root bounds</h3>
+    <p>Part I: the Vieta decomposition $r_{1,2}=a\pm b$ and graphing roots as points in the $(a,b)$ plane, with hyperbolic and circular traces and the Vieta circle. Part II: the fence and annular root bounds. Four-pane console.</p>
+  </a>
+  <a class="card p" href="paper.html">
+    <div class="ck">PAPER · DEG(2)</div>
+    <h3>Vieta Conditions and a Real (a,b) Parameterization</h3>
+    <p>Working outline, draft abstract, section status, and the LaTeX source / PDF.</p>
+  </a>
+  <a class="card" href="paper.html#deg3">
+    <div class="ck">DRAFTING · DEG(3)</div>
+    <h3>Cubic: $r_1=a+b,\ r_2=a-b,\ r_3=-2a$</h3>
+    <p>The lifted root circle $(a,b,k)$ and its gauge freedom, the self-similar cubic and its forced cos/cosh/sinh substitution, twin-cubic fences and brackets.</p>
+  </a>
+</div>
+</main>
+<footer class="foot">_poly_explorer_mk1 · Nathan "Steve_" Herling · <a href="https://nathanherling.com/">nathanherling.com</a> · <a href="https://github.com/N-Herling-Mk1/_poly_explorer_mk1">source</a></footer>
+<div id="status"><span class="grow"></span><span class="s-key">_poly_explorer_mk1</span></div>
+<script defer src="js/boot.js"></script>
+</body>
+</html>

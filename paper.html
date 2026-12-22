@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper outline · DEG(2) · _poly_explorer_mk1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-boot="fonts,katex">
+<div id="bootbar"></div>
+<nav class="topnav">
+  <a class="brand" href="index.html">_POLY_EXPLORER<b>_MK1</b></a>
+  <a class="nl" href="deg2.html">DEG(2)</a>
+  <a class="nl on" href="paper.html">PAPER · DEG(2)</a>
+  <a class="nl" href="paper.html#deg3">PAPER · DEG(3)</a>
+  <span class="sp"></span>
+  <a class="nl" href="paper/deg2/deg2_paper.pdf">PDF</a>
+  <a class="nl" href="paper/deg2/deg2_paper.tex">.TEX</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">PAPER · DEG(2) · WORKING OUTLINE</div>
+  <h1>Vieta Conditions and a Real (a,b) Parameterization: <span class="r">Bounding Real and Complex Quadratic Roots</span></h1>
+  <p class="lede">Nathan "Steve_" Herling · University of Arizona<br>
+  Target: <i>Elemente der Mathematik</i> → fallback <i>Mathematics Magazine</i></p>
+</header>
+
+<section>
+<h2><span class="num">§A</span>Abstract <span class="tag vet">DRAFT</span></h2>
+<div class="prose">
+<p>Writing the roots of $Ax^2+Bx+C$ as $r_{1,2}=a\pm b$ turns Vieta's conditions into $a=-B/2A$ and $a^2-b^2=C/A$.
+In the Argand plane, the second condition says that $b^2$ is the power of the vertex point $V_x=a$ with respect to the <i>Vieta circle</i> $|z|=\sqrt{|C/A|}$.
+Every root class can then be constructed from that circle: tangents for same-sign real roots, a right triangle for opposite-sign real roots, and a chord for complex roots.
+The fence point $F=-C/B$ also enters the picture: $2F$ is the inverse of $V_x$ in the Vieta circle.
+We prove two bounds that use no discriminant algebra.
+For real roots, $|F-V_x|\ge|r-V_x|$, which follows from $r^2\ge0$ on the real line.
+For complex roots, $|V_x|<|r|<2|F|$, which follows from a tangent line and a geometric mean in the Argand plane.
+After normalization both results depend on the single parameter $\varepsilon = AC/B^2$, and they read as the classical mean chain and its reversal under inversion.</p>
+</div>
+</section>
+
+<section>
+<h2><span class="num">§B</span>Section plan</h2>
+<ol class="outline">
+  <li><div class="oh">Introduction <span class="tag done">DRAFTED</span></div>
+    <ul><li>Why bound roots that have a formula: rational, certified, elementary; Vieta circle and fence; results list; what is and is not claimed.</li>
+        <li>Contributions: (0) the Vieta decomposition and graphing roots in the (a,b) plane (main idea), (i) Vieta circle constructions, (ii) Theorem 1, extended Theorem 1′, and per-root tightening, (iii) Theorem 2, (iv) ε / inversion unification, (v) efficiency vs Fujiwara.</li>
+        <li>Relation to classical root bounds and classical constructions of quadratic roots — needs literature pass.</li></ul></li>
+  <li><div class="oh">Part I · The Vieta decomposition <span class="tag done">DRAFTED</span></div>
+    <ul><li>Derive the quadratic from $r_{1,2}=a\pm b$; $a=V_x$, $a^2-b^2=C/A$, $b^2=\Delta/4A^2$.</li>
+        <li>Proposition 1 (root recovery) = the quadratic formula from the two Vieta conditions. <a href="deg2.html#s1">site §1</a></li>
+        <li><b>Graphing roots in the (a,b) plane</b>: pair point $P$ = line $a=-B/2A$ ∩ conic of $C/A$; classes ↔ conics; real roots by $45^\circ$ lines, complex root $=P$; Fig. 1. <a href="deg2.html#rootplane">site</a></li>
+        <li>Vieta product as conics; traces $\rho(\cosh t,\sinh t)$, $\rho(\cos\theta,\sin\theta)$ give $r=\rho e^{\pm t},\ \rho e^{\pm i\theta}$; trace $-B/A$ fixes $t$, $\theta$; Fig. 2. <a href="deg2.html#traces">site</a></li></ul></li>
+  <li><div class="oh">Part I · The Vieta circle in the Argand plane <span class="tag done">DRAFTED</span></div>
+    <ul><li>Proposition 2: $b^2$ = power of $V_x$ in $\Gamma$; tangent / chord / right-triangle constructions; roots as inverse pair.</li>
+        <li>Remark: $2F$ is the inverse of $V_x$, and the foot of the tangent point. Figs. 3–6, Example 1. <a href="deg2.html#s2">site §2</a></li></ul></li>
+  <li><div class="oh">Part II · Theorem 1 — fence bound (real roots) <span class="tag done">DRAFTED</span></div>
+    <ul><li>Statement + real-line proof from $r^2 = \frac{B}{A}(F-r)\ge0$; gap identity; power-of-point remark; $\Gamma$ remark; Fig. 7. <a href="deg2.html#s3">site §3</a></li>
+        <li>Theorem 1′ (extended bound): each root within $\lambda|F-V_x|$ of its fence, $\lambda=(2AC/(B^2-2AC))^2$, $f(G)=\lambda f(V_x)$; inner-half corollary ($F_2=\tfrac{F+G}2$ = Newton step from $F$); Fig. 8.</li>
+        <li>Proposition 3 (tightening = Newton from the fence + chord; closed-form level 2); Fig. 9. <a href="deg2.html#tighten">site</a></li></ul></li>
+  <li><div class="oh">Theorem 2 — annular bound (complex roots) <span class="tag done">DRAFTED</span></div>
+    <ul><li>Argand proof: tangent line $\operatorname{Re}z=V_x$, geometric mean $|r|^2 = |V_x|\cdot2|F|$; inversion remark; converse; Fig. 10. <a href="deg2.html#s4">site §4</a></li></ul></li>
+  <li><div class="oh">One parameter ε <span class="tag vet">LIT CHECK</span></div>
+    <ul><li>$x=-\frac{B}{A}t$ → $t^2-t+\varepsilon$; Theorem 1 ⟺ $4\varepsilon^2\ge0$; Theorem 2 ⟺ $\varepsilon>\frac14$; mean chain and its reversal under inversion. <a href="deg2.html#s5">site §5</a></li></ul></li>
+  <li><div class="oh">Efficiency of the bounds <span class="tag vet">LIT CHECK</span></div>
+    <ul><li>Proposition 4: $\eta_1=(1-q^2)/(1+q^2)$, annulus slack $\sec\theta$, crossover with Fujiwara at $|\varepsilon|=1$ ($q=-1/\varphi^2$, $\theta=60^\circ$); Fig. 11.</li>
+        <li>Proposition 5: recentering on $\Gamma$ at $h=\operatorname{sgn}(AB)\sqrt{|C/A|}$ gives $\varepsilon'=s/(2s+1)^2\le\tfrac18$ ($\le\tfrac19$ when $|\varepsilon|\ge1$), $\eta_1'\ge2\sqrt2/3$.</li>
+        <li>Proposition 6: efficiency of Theorem 1′: $\lambda=4q^2/(1+q^2)^2$; sharpness $(1+q^2)/2\ge\tfrac12$; $\lambda'\le\tfrac19$ after recentering; Fig. 11(c). <a href="deg2.html#s6">site §6</a></li></ul></li>
+  <li><div class="oh">Outlook: degree 3 <span class="tag todo">STUB</span></div>
+    <ul><li>Same technique with $r_1=a+b,\ r_2=a-b,\ r_3=-2a$ on the depressed cubic; companion paper (<i>Mathematical Gazette</i> first).</li></ul></li>
+  <li><div class="oh">References <span class="tag todo">TO COMPILE</span></div>
+    <ul><li>Vieta (historical), classical root bounds, classical geometric constructions of quadratic roots, inversion / power of a point, means inequalities.</li>
+        <li>No entries are listed until each one has been checked against its source.</li></ul></li>
+</ol>
+</section>
+
+<section>
+<h2><span class="num">§C</span>Submission checklist</h2>
+<table class="dt">
+<tr><th>ITEM</th><th>STATUS</th></tr>
+<tr><td>Title locked</td><td><span class="tag done">DONE</span> <span class="tag vet">RECHECK</span></td></tr>
+<tr><td>Theorem statements + proofs in .tex</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Figures 1–11</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Literature pass (classical constructions; reversed-mean framing)</td><td><span class="tag todo">TODO</span></td></tr>
+<tr><td>Venue formatting: check <i>Elemente der Mathematik</i>'s current author guidelines</td><td><span class="tag todo">TODO</span></td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="num">§D</span>Figures</h2>
+<div class="sub">PGFPLOTS SOURCE · VECTOR PDF FOR THE PAPER · SVG HERE</div>
+<div class="figgrid">
+  <figure class="fig"><img src="img/deg2/fig_rootplane.svg" alt="Fig 1"><figcaption><b>FIG. 1</b> Graphing roots in the $(a,b)$ plane: pair points and the $45^\circ$ reading.<div class="dl no-tex"><a href="paper/deg2/figs/fig_rootplane.pdf">PDF</a> · <a href="paper/deg2/figs/fig_rootplane.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_atlas.svg" alt="Fig 2"><figcaption><b>FIG. 2</b> Vieta product as conics, with hyperbolic and circular traces and identities.<div class="dl no-tex"><a href="paper/deg2/figs/fig_atlas.pdf">PDF</a> · <a href="paper/deg2/figs/fig_atlas.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_vieta_circle.svg" alt="Fig 3"><figcaption><b>FIG. 3</b> Vieta circle: $V_x$ inside, on, outside $\Gamma$.<div class="dl no-tex"><a href="paper/deg2/figs/fig_vieta_circle.pdf">PDF</a> · <a href="paper/deg2/figs/fig_vieta_circle.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_tangent.svg" alt="Fig 4"><figcaption><b>FIG. 4</b> Tangent construction, same-sign real roots.<div class="dl no-tex"><a href="paper/deg2/figs/fig_tangent.pdf">PDF</a> · <a href="paper/deg2/figs/fig_tangent.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_opposite.svg" alt="Fig 5"><figcaption><b>FIG. 5</b> Right-triangle construction, $C/A<0$.<div class="dl no-tex"><a href="paper/deg2/figs/fig_opposite.pdf">PDF</a> · <a href="paper/deg2/figs/fig_opposite.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_complex.svg" alt="Fig 6"><figcaption><b>FIG. 6</b> Chord construction, complex roots.<div class="dl no-tex"><a href="paper/deg2/figs/fig_complex.pdf">PDF</a> · <a href="paper/deg2/figs/fig_complex.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_fence.svg" alt="Fig 7"><figcaption><b>FIG. 7</b> Theorem 1 complete: left and right bound for each root, both cases.<div class="dl no-tex"><a href="paper/deg2/figs/fig_fence.pdf">PDF</a> · <a href="paper/deg2/figs/fig_fence.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_squeeze.svg" alt="Fig 8"><figcaption><b>FIG. 8</b> Theorem 1′: each root within $\lambda|F-V_x|$ of its fence.<div class="dl no-tex"><a href="paper/deg2/figs/fig_squeeze.pdf">PDF</a> · <a href="paper/deg2/figs/fig_squeeze.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_tighten.svg" alt="Fig 9"><figcaption><b>FIG. 9</b> Per-root brackets and tightening.<div class="dl no-tex"><a href="paper/deg2/figs/fig_tighten.pdf">PDF</a> · <a href="paper/deg2/figs/fig_tighten.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_annulus.svg" alt="Fig 9"><figcaption><b>FIG. 10</b> Theorem 2: annulus and inversion in $\Gamma$.<div class="dl no-tex"><a href="paper/deg2/figs/fig_annulus.pdf">PDF</a> · <a href="paper/deg2/figs/fig_annulus.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg2/fig_efficiency.svg" alt="Fig 10"><figcaption><b>FIG. 11</b> Efficiency against root shape; crossover with Fujiwara.<div class="dl no-tex"><a href="paper/deg2/figs/fig_efficiency.pdf">PDF</a> · <a href="paper/deg2/figs/fig_efficiency.tex">.tex</a></div></figcaption></figure>
+</div>
+</section>
+
+<section id="deg3">
+<h2><span class="num">§E</span>DEG(3) companion — working draft</h2>
+<div class="sub">THE LIFTED ROOT CIRCLE, A FORCED SUBSTITUTION, AND ROOT BOUNDS · TARGET: <i>THE MATHEMATICAL GAZETTE</i></div>
+<p><a href="paper/deg3/deg3_paper.pdf">PDF</a> · <a href="paper/deg3/deg3_paper.tex">.tex</a> — same two-part plan as the quadratic paper.</p>
+<ol class="outline">
+  <li><div class="oh">Part I · The root circle $(a,b,k)$ and its lift <span class="tag vet">LIT CHECK</span></div>
+    <ul><li>Circle $(x-a)^2+(y-k)^2=b^2$; gauge freedom $D=b^2-k^2$; cuts / touches / floats ↔ real / double / complex; half-chord $\sqrt D=b\cos\vartheta$, tangent length $\eta=\sqrt{k^2-b^2}$; coaxal pencils with the roots as base / limiting points; hyperbola $H$ with the roots at its vertices.</li></ul></li>
+  <li><div class="oh">Part I · Master relations <span class="tag done">DRAFTED</span></div>
+    <ul><li>Roots $a\pm\sqrt D,\ -2a$: $p=-(3a^2+D)$, $q=2a(a^2-D)$; $\Delta=4D(9a^2-D)^2$; five cases by the signs of $D$ and $p$.</li></ul></li>
+  <li><div class="oh">Part I · Self-similar cubic and the forced substitution <span class="tag done">DRAFTED</span></div>
+    <ul><li>Theorem 1: $8a^3+2pa-q=0$. Theorem 2: $a=s\cos\theta,\ s\cosh t,\ s\sinh t$ kills the linear term; triple angle gives $q/2s^3$; first master relation returns $\sqrt D$ or $\eta$ — all three roots from one parameter. Unified form $2s\cosh(t+(2k+1)\pi i/3)$.</li></ul></li>
+  <li><div class="oh">Part II · Twin cubics, fences, brackets <span class="tag done">DRAFTED</span></div>
+    <ul><li>Theorems 3–5: twin fences $\mp2s$, cube-root fences, depressed fence $F_0=-q/p$; brackets for every real root; squeeze; Newton certificates.</li></ul></li>
+  <li><div class="oh">Part II · Complex roots, efficiency <span class="tag vet">LIT CHECK</span></div>
+    <ul><li>Theorem 6: $|z|^2=r^2+p$, $|r|\le\sqrt[3]{4|q|}$, $|z|\ge\sqrt[3]{|q|/2}$. Compare with Nickalls (1993, 2011) and Holmes (2002).</li></ul></li>
+</ol>
+<div class="figgrid">
+  <figure class="fig"><img src="img/deg3/fig_circle.svg" alt="deg3 fig 1"><figcaption><b>FIG. 1</b> The root circle $(x-a)^2+(y-k)^2=b^2$ drawn on the graph of the cubic: half-chord $\sqrt D=b\cos\vartheta$ when it cuts the axis; tangent at the double root when $b=|k|$; tangent length $\eta=\sqrt{k^2-b^2}$ when it floats.<div class="dl no-tex"><a href="paper/deg3/figs/fig_circle.pdf">PDF</a> · <a href="paper/deg3/figs/fig_circle.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg3/fig_gauge.svg" alt="deg3 fig 2"><figcaption><b>FIG. 2</b> Gauge freedom: circles with fixed $D=b^2-k^2$ form a coaxal pencil — base points = real roots, limiting points = complex roots.<div class="dl no-tex"><a href="paper/deg3/figs/fig_gauge.pdf">PDF</a> · <a href="paper/deg3/figs/fig_gauge.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg3/fig_objects.svg" alt="deg3 fig 3"><figcaption><b>FIG. 3</b> Roots as vertices of the rectangular hyperbola $(x-a)^2-y^2=D$, with the graph of the cubic.<div class="dl no-tex"><a href="paper/deg3/figs/fig_objects.pdf">PDF</a> · <a href="paper/deg3/figs/fig_objects.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg3/fig_levels.svg" alt="deg3 fig 4"><figcaption><b>FIG. 4</b> Part II fences as level re-crossings; level-1 and level-2 brackets for $X^3-3X+1$.<div class="dl no-tex"><a href="paper/deg3/figs/fig_levels.pdf">PDF</a> · <a href="paper/deg3/figs/fig_levels.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg3/fig_onereal.svg" alt="deg3 fig 5"><figcaption><b>FIG. 5</b> One real root: brackets for $p<0$ and $p>0$.<div class="dl no-tex"><a href="paper/deg3/figs/fig_onereal.pdf">PDF</a> · <a href="paper/deg3/figs/fig_onereal.tex">.tex</a></div></figcaption></figure>
+  <figure class="fig"><img src="img/deg3/fig_argand.svg" alt="deg3 fig 6"><figcaption><b>FIG. 6</b> Complex pair in the Argand plane: pair circle $|z|^2=r^2+p$ and the annulus of Theorem 6.<div class="dl no-tex"><a href="paper/deg3/figs/fig_argand.pdf">PDF</a> · <a href="paper/deg3/figs/fig_argand.tex">.tex</a></div></figcaption></figure>
+</div>
+</section>
+</main>
+<footer class="foot">_poly_explorer_mk1 · paper source: <span class="no-tex">paper/deg2/deg2_paper.tex</span></footer>
+<div id="status"><span class="grow"></span><span class="s-key">_poly_explorer_mk1</span></div>
+<script defer src="js/boot.js"></script>
+</body>
+</html>

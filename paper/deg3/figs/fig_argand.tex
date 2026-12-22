@@ -1,0 +1,43 @@
+% Complex class in the Argand plane: P = a + i beta is a root, the real root is -2a, centroid 0.
+% Pair circle |z|^2 = r^2 + p = -q/r (solid); annulus bounds (Theorem 7):
+%   |r| <= cbrt(4|q|)  (dashed),   |pair| >= cbrt(|q|/2)  (dotted).
+% (a) X^3-3X+4: r = -2.196, pair 1.098 +/- 0.785 i, |pair| = 1.350;  cbrt16 = 2.520, cbrt2 = 1.260.
+% (b) X^3+3X-4: r = 1, pair -1/2 +/- 1.936 i, |pair| = 2.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[argand, name=pa, width=7.4cm, xmin=-2.75, xmax=2.75, ymin=-2.75, ymax=2.75,
+  xtick=\empty, ytick=\empty, title={(a) $X^3-3X+4$\quad($p<0$)}, title style={font=\small, yshift=10pt}]
+  \addplot[black!60, line width=0.7pt, dashed, domain=0:360] ({2.5198*cos(x)},{2.5198*sin(x)});
+  \addplot[black!60, line width=0.7pt, dotted, domain=0:360] ({1.2599*cos(x)},{1.2599*sin(x)});
+  \addplot[hew, solid, domain=0:360] ({1.34971*cos(x)},{1.34971*sin(x)});
+  \draw[guide] (axis cs:1.09791,-2.75) -- (axis cs:1.09791,2.75);
+  \fill[hypEW!10, draw=black, line width=0.7pt] (axis cs:-2.19582,0) -- (axis cs:1.09791,0.785) -- (axis cs:1.09791,-0.785) -- cycle;
+  \node[cpt] at (axis cs:1.09791,0.785) {}; \node[cpt] at (axis cs:1.09791,-0.785) {};
+  \node[rpt] at (axis cs:-2.19582,0) {};
+  \node[circle, draw=black, inner sep=1.2pt, fill=white] at (axis cs:0,0) {};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:1.12,0.82) {$P=a+i\beta$};
+  \node[lab, font=\scriptsize, anchor=south] at (axis cs:-2.0,0.06) {$-2a$};
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:1.12,-2.2) {$\operatorname{Re}z=a$};
+  \node[lab, font=\scriptsize, anchor=south west, text=hypEW!80!black] at (axis cs:-0.95,1.0) {$|z|^2=r^2+p$};
+  \node[lab, font=\scriptsize, anchor=south east] at (axis cs:-1.5,1.95) {$\sqrt[3]{4|q|}$};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:-0.3,-0.85) {$\sqrt[3]{|q|/2}$};
+\end{axis}
+\begin{axis}[argand, name=pb, at={($(pa.east)+(1.0cm,0)$)}, anchor=west, width=7.4cm,
+  xmin=-2.75, xmax=2.75, ymin=-2.75, ymax=2.75,
+  xtick=\empty, ytick=\empty, title={(b) $X^3+3X-4$\quad($p>0$)}, title style={font=\small, yshift=10pt}]
+  \addplot[black!60, line width=0.7pt, dashed, domain=0:360] ({2.5198*cos(x)},{2.5198*sin(x)});
+  \addplot[black!60, line width=0.7pt, dotted, domain=0:360] ({1.2599*cos(x)},{1.2599*sin(x)});
+  \addplot[hns, solid, domain=0:360] ({2*cos(x)},{2*sin(x)});
+  \draw[guide] (axis cs:-0.5,-2.75) -- (axis cs:-0.5,2.75);
+  \fill[hypNS!8, draw=black, line width=0.7pt] (axis cs:1,0) -- (axis cs:-0.5,1.93649) -- (axis cs:-0.5,-1.93649) -- cycle;
+  \node[cpt, fill=hypNS] at (axis cs:-0.5,1.93649) {}; \node[cpt, fill=hypNS] at (axis cs:-0.5,-1.93649) {};
+  \node[rpt] at (axis cs:1,0) {};
+  \node[circle, draw=black, inner sep=1.2pt, fill=white] at (axis cs:0,0) {};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:-0.45,1.98) {$P$};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:1.03,0.05) {$-2a=1$};
+  \node[lab, font=\scriptsize, anchor=north east, text=hypNS] at (axis cs:2.2,-1.45) {$|z|=2$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+% figstyle.tex -- shared style for the deg(3) paper figures (pgfplots)
+% Line styles are distinguishable in grayscale print; colour is secondary.
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{ellR}{HTML}{0087A8}    % Vieta ellipse: three real roots (p<0)
+\definecolor{hypEW}{HTML}{D07A00}   % E-W hyperbola: one real root, p<0
+\definecolor{hypNS}{HTML}{B0123A}   % N-S hyperbola: one real root, p>0
+\definecolor{coneC}{HTML}{6B7F8C}   % p = 0 lines beta = +/- sqrt3 a
+\definecolor{curveC}{HTML}{22313A}  % graph of the cubic
+\definecolor{fenceC}{HTML}{B0123A}
+\tikzset{
+  ell/.style    = {ellR, line width=1.1pt},
+  hew/.style    = {hypEW, line width=1.1pt, dashed, dash pattern=on 5pt off 2.5pt},
+  hns/.style    = {hypNS, line width=1.1pt, dash pattern=on 6pt off 2pt on 1.2pt off 2pt},
+  cone/.style   = {coneC, line width=0.6pt, dotted},
+  qcur/.style   = {black!45, line width=0.6pt, dash pattern=on 1pt off 1.5pt},
+  spine/.style  = {black, line width=1.0pt},
+  guide/.style  = {black!55, line width=0.5pt, dash pattern=on 2pt off 1.5pt},
+  read/.style   = {black!80, line width=0.8pt},
+  cub/.style    = {curveC, line width=1.2pt},
+  level/.style  = {black!60, line width=0.7pt},
+  fence/.style  = {fenceC, line width=0.8pt, dashed},
+  bpt/.style    = {circle, fill=black, inner sep=1.6pt},
+  ppt/.style    = {circle, draw=black, fill=white, line width=0.8pt, inner sep=1.8pt},
+  rpt/.style    = {circle, fill=black, inner sep=1.5pt},
+  cpt/.style    = {circle, fill=hypEW, draw=black, line width=0.5pt, inner sep=1.8pt},
+  lab/.style    = {font=\small, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt},
+  brk/.style    = {line width=1.6pt},
+}
+\pgfplotsset{
+  argand/.style = {
+    axis equal image, axis lines=middle,
+    xlabel={$\operatorname{Re} z$}, ylabel={$\operatorname{Im} z$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}, every axis plot/.append style={samples=200},
+    clip=true, clip mode=individual,
+  },
+  chart/.style = {
+    axis equal image, axis lines=middle,
+    xlabel={$a$}, ylabel={$|b|,\ \beta$},
+    xlabel style={anchor=west}, ylabel style={anchor=south west, xshift=-2pt},
+    title style={font=\small, yshift=6pt},
+    tick label style={font=\footnotesize}, every axis plot/.append style={samples=200},
+    clip=true, clip mode=individual,
+  },
+  graph/.style = {
+    axis lines=middle, xlabel={$X$}, ylabel={$y$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}, every axis plot/.append style={samples=160},
+    clip=true, clip mode=individual,
+  },
+}

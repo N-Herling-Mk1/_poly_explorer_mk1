@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEG(2) · Vieta conditions, fence bound, annular bound · _poly_explorer_mk1</title>
+<meta name="description" content="Quadratic roots via the real (a,b) parameterization r1=a+b, r2=a−b: the Vieta circle, the fence bound (real roots) and the annular bound (complex roots).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-boot="fonts,katex,console">
+<div id="bootbar"></div>
+
+<nav class="topnav">
+  <a class="brand" href="index.html">_POLY_EXPLORER<b>_MK1</b></a>
+  <a class="nl on" href="deg2.html">DEG(2)</a>
+  <a class="nl" href="paper.html">PAPER · DEG(2)</a>
+  <a class="nl" href="paper.html#deg3">PAPER · DEG(3)</a>
+  <span class="sp"></span>
+  <a class="nl" href="#console">CONSOLE</a>
+  <a class="nl" href="#s1">(a,b)</a>
+  <a class="nl" href="#rootplane">ROOT PLANE</a>
+  <a class="nl" href="#traces">TRACES</a>
+  <a class="nl" href="#s2">VIETA CIRCLE</a>
+  <a class="nl" href="#s3">THM 1</a>
+  <a class="nl" href="#s4">THM 2</a>
+  <a class="nl" href="#ext">THM 1′</a>
+  <a class="nl" href="#tighten">TIGHTEN</a>
+  <a class="nl" href="#s5">ε</a>
+  <a class="nl" href="#s6">EFFICIENCY</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">DEG(2) · QUADRATIC</div>
+  <h1>Vieta conditions and a real <span class="r">(a,b)</span> parameterization</h1>
+  <p class="lede">Write the two roots as $r_1 = a+b,\ r_2 = a-b$. Vieta's conditions become $a = V_x$ and $a^2-b^2 = C/A$.
+  In the Argand plane, the second condition says that $b^2$ is the power of $V_x$ with respect to the <b>Vieta circle</b> $|z|=\sqrt{|C/A|}$, so every root class can be constructed from one circle.
+  Two root bounds follow: the <b>fence bound</b> for real roots, proved on the real line, and the <b>annular bound</b> for complex roots, proved in the Argand plane.</p>
+</header>
+
+<section id="s0">
+<h2><span class="num">§0</span>Notation</h2>
+<div class="prose">
+<p>Throughout, $f(x) = Ax^2 + Bx + C$ with $A,B,C\in\mathbb{R}$ and $A\neq 0$. We use</p>
+$$\Delta = B^2 - 4AC,\qquad V_x = -\frac{B}{2A},\qquad F = -\frac{C}{B}\ \ (B\neq 0),\qquad k = \frac{C}{A},\qquad \varepsilon = \frac{AC}{B^2}.$$
+<p>$V_x$ is the vertex abscissa, $F$ is the <b>fence point</b>, $k$ is the Vieta product $r_1r_2$, and $\varepsilon$ is the single
+scale-free parameter left after normalizing (§5). Note $\Delta = B^2(1-4\varepsilon)$, so the regime is decided by $\varepsilon$ against $\tfrac14$.</p>
+</div>
+</section>
+
+<!-- ======================================================================= -->
+<section id="console">
+<h2><span class="num">▣</span>Console</h2>
+<div class="sub">ONE STATE (A,B,C) → FOUR VIEWS · DRAG TO PAN · WHEEL TO ZOOM · URL HASH STORES THE STATE</div>
+
+<div class="console no-tex">
+  <div class="c-head">
+    <span>f(x) =</span><span class="eqn" id="eqn">…</span><span class="sp"></span><span class="badge" id="regime">…</span>
+  </div>
+  <div class="c-ctrl">
+    <div class="knob"><label><span>A</span><span>x² coefficient</span></label><div class="row"><input type="range" id="kA"><input type="number" id="nA"></div></div>
+    <div class="knob"><label><span>B</span><span>x coefficient</span></label><div class="row"><input type="range" id="kB"><input type="number" id="nB"></div></div>
+    <div class="knob"><label><span>C</span><span>constant</span></label><div class="row"><input type="range" id="kC"><input type="number" id="nC"></div></div>
+    <div class="c-btns"><span class="lbl">PRESETS</span><span id="presets" style="display:contents"></span>
+      <span style="flex:1"></span><button class="b" id="recenterBtn" title="Prop. 5: shift to h = sgn(AB)·√|C/A| when C/A &lt; 0">RECENTER ON Γ</button><button class="b warn" id="sweep">▶ SWEEP B</button></div>
+  </div>
+  <div class="c-grid">
+    <div class="pane">
+      <div class="p-h"><b>1 · REAL LINE · FENCE</b><span class="sp"></span><button class="b fit" data-fit="fence">FIT</button></div>
+      <canvas id="cvFence"></canvas>
+      <div class="legend"><span><i style="background:var(--ink)"></i>f(x)</span><span><i style="background:var(--amber)"></i>Vx</span><span><i style="background:var(--red)"></i>F, 2Vx−F</span><span><i style="background:var(--cyan)"></i>roots</span><span><i style="background:var(--red-soft);height:8px"></i>fence-post bracket</span></div>
+    </div>
+    <div class="pane">
+      <div class="p-h"><b>2 · ARGAND PLANE</b><span class="sp"></span><button class="b fit" data-fit="argand">FIT</button></div>
+      <canvas id="cvArgand"></canvas>
+      <div class="legend"><span><i style="background:var(--amber)"></i>|z| = |Vx|</span><span><i style="background:var(--red)"></i>|z| = 2|F|</span><span><i style="background:var(--cyan)"></i>|z| = √(C/A)</span><span><i style="background:var(--amber);height:1px"></i>Re z = Vx</span></div>
+    </div>
+    <div class="pane">
+      <div class="p-h"><b>3 · VIETA CIRCLE · CONSTRUCTION</b><span class="sp"></span><button class="b fit" data-fit="vieta">FIT</button></div>
+      <canvas id="cvVieta"></canvas>
+      <div class="legend"><span><i style="background:var(--cyan)"></i>Γ: |z| = √|C/A|</span><span><i style="background:var(--ink)"></i>tangent / triangle (length b or β)</span><span><i style="background:var(--amber)"></i>circle centre Vx radius b</span><span><i style="background:var(--red)"></i>2F</span></div>
+    </div>
+    <div class="pane">
+      <div class="p-h"><b>4 · NORMALIZED t-PLANE</b><span class="sp"></span><button class="b fit" data-fit="t">FIT</button></div>
+      <canvas id="cvT"></canvas>
+      <div class="legend"><span>x = −(B/A)·t → t² − t + ε = 0</span><span><i style="background:var(--red)"></i>ε, 1−ε / 2ε</span><span><i style="background:var(--amber)"></i>½</span></div>
+    </div>
+  </div>
+  <div class="c-read">
+    <div><div class="kv" id="kv"></div></div>
+    <div><div class="checks" id="checks"></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ======================================================================= -->
+<div class="kicker" style="margin-top:46px;font:13px var(--mono);letter-spacing:.22em;color:var(--red)">PART I · THE VIETA DECOMPOSITION AND THE ROOT PLANE</div>
+<section id="s1">
+<h2><span class="num">§1</span>The Vieta decomposition and the (a,b) root plane</h2>
+<div class="sub">DERIVE THE QUADRATIC FROM THE ROOTS · THEN GRAPH ROOTS AS POINTS</div>
+<div class="prose">
+<p>Posit the roots first, as a centre $a$ and a half-splitting $b$:</p>
+$$r_1 = a + b,\qquad r_2 = a - b.$$
+<p>Multiplying out the monic quadratic with these roots,</p>
+$$(x - r_1)(x - r_2) = (x-a-b)(x-a+b) = (x-a)^2 - b^2 = x^2 - 2a\,x + (a^2 - b^2).$$
+<p>Matching coefficients with $x^2 + \frac{B}{A}x + \frac{C}{A}$ gives the two <b>Vieta conditions</b>:</p>
+$$\underbrace{\;2a = -\frac{B}{A}\;}_{\text{sum}}\quad\Longrightarrow\quad a = V_x,
+\qquad\qquad
+\underbrace{\;a^2 - b^2 = \frac{C}{A}\;}_{\text{product}}.$$
+<p>So the centre is always the vertex, and the product condition fixes $b^2$:</p>
+$$b^2 = a^2 - \frac{C}{A} = \frac{B^2}{4A^2} - \frac{C}{A} = \frac{\Delta}{4A^2}.$$
+<p>When $\Delta \ge 0$, $b$ is real and the roots are real. When $\Delta<0$, write $b = i\beta$ with $\beta\in\mathbb{R}$; the roots are $a \pm i\beta$ and the product condition becomes $a^2 + \beta^2 = C/A$.</p>
+</div>
+
+<div class="defn"><div class="blk-h">PROPOSITION 1 (ROOT RECOVERY)</div>
+Let $A\neq0$ and $a = V_x = -\dfrac{B}{2A}$.
+$$\Delta\ge0:\quad b=\frac{\sqrt{\Delta}}{2|A|},\qquad r_{1,2}=a\pm b=\frac{-B\pm\sqrt{\Delta}}{2A};$$
+$$\Delta<0:\quad \beta=\frac{\sqrt{-\Delta}}{2|A|},\qquad r_{1,2}=a\pm i\beta=\frac{-B\pm i\sqrt{-\Delta}}{2A}.$$
+</div>
+<div class="proof"><div class="blk-h">PROOF</div>
+$b^2 = a^2 - C/A = \Delta/4A^2$, so $|b| = \sqrt{|\Delta|}/(2|A|)$. Because $\pm$ runs over both signs, $\pm 1/|A| = \pm 1/A$.
+<div class="qed">∎</div></div>
+<p class="prose">This is the quadratic formula, obtained from the two Vieta conditions alone.</p>
+
+<h3 id="rootplane">GRAPHING ROOTS IN THE (a,b) PLANE</h3>
+<div class="defn"><div class="blk-h">DEFINITION (ROOT PLANE, PAIR POINT)</div>
+The <b>root plane</b> is the real plane with coordinates $(a,b)$. The <b>pair point</b> of $f$ is $P=(a,|b|)$ if $\Delta\ge0$, and $P=(a,\beta)$ with $\beta>0$ if $\Delta<0$, where $a=V_x$.
+$P$ is where the vertical line $a=V_x$ (the sum condition) meets the level set of $C/A$ (the product condition).
+</div>
+<table class="dt">
+<tr><th>CLASS</th><th>CONDITION</th><th>ROOTS</th><th>LEVEL SET OF $C/A$ THROUGH $P$</th></tr>
+<tr><td>same-sign real</td><td>$\Delta\ge0,\ C/A>0$</td><td>$a\pm b$</td><td>E–W hyperbola $a^2-b^2=C/A$</td></tr>
+<tr><td>opposite-sign real</td><td>$C/A<0$ (forces $\Delta>0$)</td><td>$a\pm b$</td><td>N–S hyperbola $b^2-a^2=-C/A$</td></tr>
+<tr><td>one zero root</td><td>$C=0$</td><td>$0,\ 2a$</td><td>$b=\pm a$</td></tr>
+<tr><td>double root</td><td>$\Delta=0$</td><td>$a$ (twice)</td><td>$b=0$, at $a=\pm\sqrt{C/A}$</td></tr>
+<tr><td>conjugate pair</td><td>$\Delta<0$ (forces $C/A>0$)</td><td>$a\pm i\beta$</td><td>circle $a^2+\beta^2=C/A$</td></tr>
+</table>
+<div class="defn"><div class="blk-h">PROPOSITION (READING ROOTS FROM P)</div>
+If $\Delta\ge0$, the roots $a\pm b$ are where the two lines of slope $\pm1$ through $P$ meet the $a$-axis. If $\Delta<0$, the root $a+i\beta$ <i>is</i> $P$ once the vertical axis is read as the imaginary axis, and $a-i\beta$ is its mirror image.
+</div>
+<div class="prose"><p>The reflection $b\mapsto-b$ swaps the two roots, so the half-plane $b\ge0$ suffices. The sign of $\Delta$, not $P$ alone, decides whether the vertical coordinate is $|b|$ or $\beta$. The two readings meet at $(\pm\sqrt{C/A},0)$, where $\Delta=0$.</p></div>
+<figure class="fig">
+  <img src="img/deg2/fig_rootplane.svg" alt="Graphing roots in the (a,b) plane: pair points and 45-degree root reading">
+  <figcaption><b>FIG. 1</b> Graphing roots in the $(a,b)$ plane. Each quadratic is one point $P$, where the line $a=-B/2A$ meets the conic of $C/A$.
+  (a) $C/A=1$: for $2x^2-5x+2$, $P=(\tfrac54,\tfrac34)$ and the $45^\circ$ lines give the roots $\tfrac12$ and $2$; for $5x^2-6x+5$, $P=(\tfrac35,\tfrac45)$ is the root $\tfrac35+\tfrac45i$; for $3x^2-6x+3$, $P=(1,0)$ is the double root.
+  (b) $C/A=-\tfrac52$: for $-2x^2+3x+5$, $P=(\tfrac34,\tfrac74)$ gives the roots $-1$ and $\tfrac52$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_rootplane.pdf">PDF</a> · <a href="paper/deg2/figs/fig_rootplane.tex">.tex</a> · console <a href="#A=2&B=-5&C=2">(a) real</a> <a href="#A=5&B=-6&C=5">(a) complex</a> <a href="#A=-2&B=3&C=5">(b)</a></div></figcaption>
+</figure>
+
+<h3 id="traces">THE VIETA PRODUCT AS CONICS · HYPERBOLIC AND CIRCULAR TRACES</h3>
+<div class="prose">
+<p>In the coordinates $(a,b)$ for real roots, or $(a,\beta)$ for complex roots, the Vieta product condition is a conic: the hyperbola $a^2-b^2=C/A$ or the circle $a^2+\beta^2=C/A$.
+With $\rho=\sqrt{|C/A|}$, their standard parameterizations are exactly the identities $\cos^2\theta+\sin^2\theta=1$ and $\cosh^2t-\sinh^2t=1$, and they give the roots in exponential form:</p>
+$$\begin{aligned}
+C/A>0,\ \Delta<0:&\quad (a,\beta)=\rho(\cos\theta,\sin\theta), && r_{1,2}=\rho\,e^{\pm i\theta};\\
+C/A>0,\ \Delta\ge0:&\quad (a,b)=\pm\rho(\cosh t,\sinh t), && r_{1,2}=a\pm b=\pm\rho\,e^{\pm t};\\
+C/A<0:&\quad (a,b)=\rho(\sinh s,\cosh s), && r_{1,2}=\rho\,e^{s},\ -\rho\,e^{-s}.
+\end{aligned}$$
+<p>The trace $r_1+r_2=2a=-B/A$ fixes the parameter: $\cos\theta=V_x/\rho$, $\cosh t=|V_x|/\rho$, or $\sinh s=V_x/\rho$. For $C/A>0$, $|V_x|/\rho=1/(2\sqrt\varepsilon)$, so the regime is $\varepsilon$ against $\tfrac14$ again.
+For $\rho=1$, $\theta$ and $t$ are twice the shaded sector areas. The circle is the Vieta circle $\Gamma$ of §2, with the $\beta$-axis read as the imaginary axis.</p>
+</div>
+<figure class="fig">
+  <img src="img/deg2/fig_atlas.svg" alt="Level sets of the Vieta product with hyperbolic and circular traces and identities">
+  <figcaption><b>FIG. 2</b> Level sets of the Vieta product for $C/A=\pm1$ and $C=0$, with the circular trace (every $30^\circ$) and the hyperbolic traces ($t=\pm\tfrac12,\pm1,\pm\tfrac32$; $s=\pm1$).
+  The shaded sectors, of areas $\theta/2$ and $t/2$, end at the pair points of $5x^2-6x+5$ ($\cos\theta=\tfrac35$) and $2x^2-5x+2$ ($\cosh t=\tfrac54$, $t=\ln 2$); the roots are $e^{\pm i\theta}=\tfrac35\pm\tfrac45i$ and $e^{\pm t}=2,\tfrac12$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_atlas.pdf">PDF</a> · <a href="paper/deg2/figs/fig_atlas.tex">.tex</a> · console <a href="#A=5&B=-6&C=5">θ</a> <a href="#A=2&B=-5&C=2">t</a></div></figcaption>
+</figure>
+<p class="prose">§2 reads the same two conditions in the Argand plane: the circle above is the Vieta circle $\Gamma$.</p>
+</section>
+
+<!-- ======================================================================= -->
+<section id="s2">
+<h2><span class="num">§2</span>The Vieta circle <span class="tag done">PROVED</span></h2>
+<div class="sub">EVERY ROOT CLASS FROM ONE CIRCLE IN THE ARGAND PLANE</div>
+<div class="prose">
+<p>Let $k = C/A$ and $\rho = \sqrt{|k|}$. The <b>Vieta circle</b> is $\Gamma:\ |z| = \rho$. The product condition, rewritten as $b^2 = V_x^2 - k$, is a statement about $V_x$ and $\Gamma$.</p>
+</div>
+<div class="defn"><div class="blk-h">PROPOSITION 2 (CONSTRUCTIONS FROM Γ)</div>
+<ol style="margin:4px 0 0 18px;padding:0">
+<li><b>$k>0$:</b> $b^2 = V_x^2-\rho^2$ is the power of the point $V_x$ with respect to $\Gamma$. So $\Delta>0$, $\Delta=0$, $\Delta<0$ according as $V_x$ lies <b>outside</b>, <b>on</b>, or <b>inside</b> $\Gamma$.</li>
+<li><b>$k>0,\ \Delta>0$ (tangent):</b> $|b|$ is the length of a tangent from $V_x$ to $\Gamma$. The circle with centre $V_x$ through the tangent points is orthogonal to $\Gamma$ and meets the real axis at the roots $V_x\pm|b|$. The roots are inverse points in $\Gamma$.</li>
+<li><b>$k>0,\ \Delta<0$ (chord):</b> the roots are where the line $\operatorname{Re} z = V_x$ meets $\Gamma$, and $\beta^2 = \rho^2 - V_x^2$.</li>
+<li><b>$k<0$ (right triangle):</b> $b^2 = V_x^2+\rho^2 = |V_x - i\rho|^2$. The roots are where the circle with centre $V_x$ through $\pm i\rho$ meets the real axis.</li>
+</ol>
+For $k=0$ the roots are $0$ and $2V_x$.
+</div>
+<div class="proof"><div class="blk-h">PROOF</div>
+Every part is $b^2 = V_x^2 - k$.
+(1) A point at distance $d$ from the centre of a circle of radius $\rho$ has power $d^2-\rho^2$, and its sign gives outside, on or inside.
+(2) For an exterior point the power is the squared tangent length. Pythagoras on the radius to a tangent point $T$ gives $|V_xT|^2 + \rho^2 = V_x^2$, so the circle with centre $V_x$ and radius $|b|$ passes through $T$ and meets $\Gamma$ at right angles. $r_1r_2 = \rho^2$ with both roots of one sign is the definition of inverse points.
+(3) $\operatorname{Re} r = V_x$ by the Vieta sum, and $|r|^2 = k$ by the Vieta product.
+(4) $V_x^2 + \rho^2$ is the squared distance from $V_x$ to $\pm i\rho$.
+<div class="qed">∎</div></div>
+
+<div class="rmk"><div class="blk-h">REMARK (THE FENCE IS THE INVERSE OF THE VERTEX)</div>
+$V_x\cdot 2F = \dfrac{-B}{2A}\cdot\dfrac{-2C}{B} = \dfrac{C}{A}$. So for $k>0$, the point $2F = \rho^2/V_x$ is the inverse of $V_x$ in $\Gamma$. In the tangent construction it is the foot of the tangent point $T$ (Fig. 4).
+For $k<0$, $2F = -\rho^2/V_x$ is the inverse followed by $z\mapsto -z$.
+</div>
+
+<figure class="fig">
+  <img src="img/deg2/fig_vieta_circle.svg" alt="The Vieta circle with V_x inside, on, and outside">
+  <figcaption><b>FIG. 3</b> The Vieta circle $\Gamma:|z|=\sqrt{C/A}$ for $C/A=1$. The position of $V_x$ decides the root class: (i) inside, complex roots on $\Gamma$; (ii) on $\Gamma$, a double root; (iii) outside, real roots, constructed by tangents.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_vieta_circle.pdf">PDF</a> · <a href="paper/deg2/figs/fig_vieta_circle.tex">.tex</a></div></figcaption>
+</figure>
+
+<figure class="fig narrow">
+  <img src="img/deg2/fig_tangent.svg" alt="Tangent construction for 2x^2-5x+2">
+  <figcaption><b>FIG. 4</b> Same-sign real roots of $2x^2-5x+2$. $V_x=\tfrac54$ lies outside $\Gamma:|z|=1$. The tangent from $V_x$ touches $\Gamma$ at $T=(\tfrac45,\tfrac35)$ and has length $b=\tfrac34$. The circle with centre $V_x$ through $T$ meets the real axis at the roots $\tfrac12$ and $2$, an inverse pair. The foot of $T$ is $2F=\tfrac45$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_tangent.pdf">PDF</a> · <a href="paper/deg2/figs/fig_tangent.tex">.tex</a> · <a href="#A=2&B=-5&C=2">console</a></div></figcaption>
+</figure>
+
+<figure class="fig narrow">
+  <img src="img/deg2/fig_opposite.svg" alt="Right-triangle construction for -2x^2+3x+5">
+  <figcaption><b>FIG. 5</b> Opposite-sign real roots of $-2x^2+3x+5$, where $C/A=-\tfrac52$. The right triangle with legs $V_x=\tfrac34$ and $\rho=\sqrt{5/2}$ has hypotenuse $b=\tfrac74$. The circle with centre $V_x$ through $\pm i\rho$ meets the real axis at the roots $-1$ and $\tfrac52$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_opposite.pdf">PDF</a> · <a href="paper/deg2/figs/fig_opposite.tex">.tex</a> · <a href="#A=-2&B=3&C=5">console</a></div></figcaption>
+</figure>
+
+<figure class="fig narrow">
+  <img src="img/deg2/fig_complex.svg" alt="Chord construction for 5x^2-6x+5">
+  <figcaption><b>FIG. 6</b> Complex roots of $5x^2-6x+5$. The Vieta sum fixes $\operatorname{Re} r=V_x=\tfrac35$, and the Vieta product fixes $|r|^2=C/A=1$. The roots are where the line $\operatorname{Re} z=V_x$ meets $\Gamma$. The right triangle gives $\beta^2=C/A-V_x^2=\tfrac{16}{25}$, so $r=\tfrac35\pm\tfrac45 i$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_complex.pdf">PDF</a> · <a href="paper/deg2/figs/fig_complex.tex">.tex</a> · <a href="#A=5&B=-6&C=5">console</a></div></figcaption>
+</figure>
+
+<h3 id="recovery">WORKED EXAMPLES</h3>
+<div class="prose"><p><b>Recipe:</b> (1) $V_x=-B/2A$; (2) $k=C/A$ fixes $\Gamma$; (3) $b^2=V_x^2-k$; (4) construct the roots by Proposition 2.</p></div>
+<table class="dt">
+<tr><th>$f(x)$</th><th>$V_x$</th><th>$k=C/A$</th><th>$b^2=V_x^2-k$</th><th>CONSTRUCTION</th><th>ROOTS</th><th class="no-tex">CONSOLE</th></tr>
+<tr><td>$2x^2-5x+2$</td><td>$\tfrac54$</td><td>$1$</td><td>$\tfrac{9}{16}$</td><td>tangent · Fig. 4</td><td>$2,\ \tfrac12$</td><td class="no-tex"><a href="#A=2&B=-5&C=2">load</a></td></tr>
+<tr><td>$3x^2-6x+3$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$V_x$ on $\Gamma$ · Fig. 3(ii)</td><td>$1,\ 1$</td><td class="no-tex"><a href="#A=3&B=-6&C=3">load</a></td></tr>
+<tr><td>$5x^2-6x+5$</td><td>$\tfrac35$</td><td>$1$</td><td>$-\tfrac{16}{25}$</td><td>chord · Fig. 6</td><td>$\tfrac35\pm\tfrac45 i$</td><td class="no-tex"><a href="#A=5&B=-6&C=5">load</a></td></tr>
+<tr><td>$-2x^2+3x+5$</td><td>$\tfrac34$</td><td>$-\tfrac52$</td><td>$\tfrac{49}{16}$</td><td>right triangle · Fig. 5</td><td>$\tfrac52,\ -1$</td><td class="no-tex"><a href="#A=-2&B=3&C=5">load</a></td></tr>
+</table>
+<p class="prose" style="color:var(--ink-2)">Check for the last row against Proposition 1: $\Delta = 9+40 = 49$, so $\frac{-3\pm7}{-4} = -1,\ \tfrac52$.
+A <span class="no-tex"><b>load</b></span> link sets the console (above) to that row; pane 3 draws the construction.</p>
+</section>
+
+<!-- ======================================================================= -->
+<div class="kicker" style="margin-top:46px;font:13px var(--mono);letter-spacing:.22em;color:var(--red)">PART II · ROOT BOUNDS</div>
+<section id="s3">
+<h2><span class="num">§3</span>Theorem 1 — the fence bound <span class="tag done">PROVED</span></h2>
+<div class="sub">REAL ROOTS · PROOF ON THE REAL LINE</div>
+<div class="rmk"><div class="blk-h">THIS SECTION · MERITS AND LIMITATIONS</div>
+<p style="margin:2px 0 6px">Real roots are bounded using only $F=-C/B$, $V_x=-B/2A$ and $\lambda=\big(2AC/(B^2-2AC)\big)^2$. Theorem 1 brackets each root between its fence and the vertex. Theorem 1′ moves the inner end to within $\lambda|F-V_x|$ of the fence, and its corollary halves that. Proposition 3 iterates to convergence.</p>
+<b>Merits.</b> Closed-form and rational in $A,B,C$, with no square roots, valid for every real quadratic with $B\ne0$. A two-sided bracket for each root, not just a bound on $\max|r|$. Elementary proofs ($r^2\ge0$, Vieta's sum, a sign change). The Theorem 1′ bracket is never more than twice the width the root needs. The fence is a safe Newton start: Newton never overshoots from it.<br>
+<b>Limitations.</b> The quality depends on root shape: excellent when $|AC|\ll B^2$, degrading as $B\to0$. Near a double root the brackets stay a fixed fraction of the root's size. The small-$B$ repair (recentering on $\Gamma$) needs $\sqrt{|C/A|}$. The bound on $\max|r|$ beats Fujiwara only when $|AC|\le B^2$. §6 makes these quantitative.
+</div>
+
+<div class="thm"><div class="blk-h">THEOREM 1 (FENCE BOUND)</div>
+Let $A\neq 0$, $B\neq 0$, $\Delta\ge0$, with real roots $r_-\le r_+$. Then:
+<ol style="margin:6px 0 0 18px;padding:0">
+<li><b>One-sided:</b> every real root satisfies $\dfrac{B}{A}\,(F-r)\ \ge\ 0$. So $r\le F$ when $AB>0$, and $r\ge F$ when $AB<0$.</li>
+<li><b>Fence vs. vertex:</b> $|F - V_x| \ \ge\ |r - V_x|$ for both roots, and the full bracketing chain holds:
+$$AB>0:\quad 2V_x - F \le r_- \le V_x \le r_+ \le F, \qquad\quad AB<0:\quad F \le r_- \le V_x \le r_+ \le 2V_x - F.$$</li>
+<li><b>Left and right bound for each root:</b> with $r_n$ the root nearer $F$ and $r_f$ the other, $r_n$ lies between $F$ and $V_x$, and $r_f$ lies between $V_x$ and $2V_x-F$. All roots lie in the band $|x-V_x|\le|F-V_x|$.</li>
+</ol>
+Equality in (2) holds if and only if $C = 0$.
+</div>
+
+<div class="proof"><div class="blk-h">PROOF (REAL LINE)</div>
+Let $r$ be a real root. Divide $Ar^2 + Br + C = 0$ by $A$ and factor out $B/A$:
+$$r^2 \;=\; -\frac{B}{A}\,r - \frac{C}{A} \;=\; \frac{B}{A}\left(-\frac{C}{B} - r\right) \;=\; \frac{B}{A}\,(F - r).$$
+Because $r$ is real, $r^2 \ge 0$, so $\frac{B}{A}(F-r)\ge 0$. Since $\operatorname{sgn}(B/A) = \operatorname{sgn}(AB)$, this is (1).
+<p>For (2), the Vieta sum $r_- + r_+ = -B/A = 2V_x$ makes $V_x$ the midpoint, so $|r_\pm - V_x| = h$ for a common half-width $h\ge0$.</p>
+<p><i>Case $AB>0$.</i> By (1), $r_+\le F$, so $F - V_x \ge r_+ - V_x = h \ge 0$, i.e. $|F-V_x|\ge h$. Reflecting through $V_x$:
+$r_- = 2V_x - r_+ \ge 2V_x - F$. This gives the chain.</p>
+<p><i>Case $AB<0$.</i> By (1), $r_-\ge F$, so $V_x - F \ge V_x - r_- = h$, and $r_+ = 2V_x - r_- \le 2V_x - F$.</p>
+<p><i>Equality.</i> Equality in (2) means the near root equals $F$. The displayed identity then gives $r^2 = 0$, so $r = 0$, which happens iff $C=0$.
+Conversely, if $C=0$ then $F=0$ is a root.</p>
+<p><i>Part (3)</i> is the chain in (2) read one root at a time: in either case, the root next to $F$ in the chain is $r_n$.</p>
+<div class="qed">∎</div>
+</div>
+
+<div class="rmk"><div class="blk-h">COROLLARY (GAP IDENTITY)</div>
+The same line gives the fence-to-root distance exactly, for <i>each</i> real root:
+$$|F - r| \;=\; r^2\left|\frac{A}{B}\right| \;=\; \frac{r^2}{2\,|V_x|}.$$
+The fence is never strictly inside $(r_-, r_+)$, and it touches a root only when that root is $0$.
+</div>
+
+<div class="rmk"><div class="blk-h">REMARK (POWER OF THE FENCE POINT)</div>
+Substituting $F$ directly: $f(F) = AF^2 + B\!\left(-\tfrac{C}{B}\right) + C = AF^2$. So $A\,f(F) = A^2F^2 \ge 0$, while $A\,f(x) < 0$ strictly between two distinct real roots.
+This gives a second proof that $F\notin(r_-,r_+)$. The side is fixed by
+$F - V_x = \dfrac{B^2 - 2AC}{2AB}$, where $B^2-2AC>0$ whenever $\Delta\ge0$:
+if $AC\le0$ then $B^2-2AC\ge B^2>0$; if $AC>0$ then $B^2-2AC\ge 4AC-2AC=2AC>0$. Pane 1 marks the point $(F, AF^2)$.
+</div>
+
+<div class="rmk"><div class="blk-h">REMARK (THEOREM 1 AND Γ)</div>
+For same-sign real roots ($k>0$), $V_x$ lies outside $\Gamma$, so its inverse $2F$ lies inside: $|2F|\le\rho\le|V_x|$.
+This is the classical chain harmonic mean $\le$ geometric mean $\le$ arithmetic mean for $|r_-|,|r_+|$.
+</div>
+
+<figure class="fig">
+  <img src="img/deg2/fig_fence.svg" alt="Theorem 1 complete: left and right bound for each root, Case I and Case II">
+  <figcaption><b>FIG. 7</b> Theorem 1 in full, one panel per case. (a) Case I, $x^2+3x+2$: $r_-\in[2V_x-F,V_x]=[-\tfrac73,-\tfrac32]$ and $r_+\in[V_x,F]=[-\tfrac32,-\tfrac23]$.
+  (b) Case II, $2x^2-5x+2$: $r_-\in[F,V_x]=[\tfrac25,\tfrac54]$ and $r_+\in[V_x,2V_x-F]=[\tfrac54,\tfrac{21}{10}]$.
+  The red bracket is the one ending at $F$, the cyan one its reflection through $V_x$. Shaded: $|x-V_x|\le|F-V_x|$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_fence.pdf">PDF</a> · <a href="paper/deg2/figs/fig_fence.tex">.tex</a> · console <a href="#A=1&B=3&C=2">(a)</a> <a href="#A=2&B=-5&C=2">(b)</a></div></figcaption>
+</figure>
+
+<h3 id="ext">THEOREM 1′ — EXTENDED FENCE BOUND</h3>
+<div class="prose"><p>Theorem 1(3) bounds each root between its fence and the vertex. The vertex is always valid but can be far from the root. Theorem 1′ keeps the fences and moves the inner bound to a fraction $\lambda$ of the fence radius.</p></div>
+<div class="thm"><div class="blk-h">THEOREM 1′ (EXTENDED FENCE BOUND)</div>
+Under the hypotheses of Theorem 1, put
+$$\lambda=\left(\frac{2AC}{B^2-2AC}\right)^{2},\qquad R=|F-V_x|,\qquad G=F+\lambda(V_x-F)=-\frac{CB}{B^2-2AC}.$$
+Then $0\le\lambda\le1$, with $\lambda=1 \iff \Delta=0$ and $\lambda=0\iff C=0$. Moreover:
+<ol style="margin:6px 0 0 18px;padding:0">
+<li>$r_n$ lies between $F$ and $G$, and $r_f$ lies between $2V_x-G$ and $2V_x-F$;</li>
+<li>equivalently, with fences $F_L\le F_R$: $\quad F_L\le r_-\le F_L+\lambda R,\qquad F_R-\lambda R\le r_+\le F_R$, so each root lies within $\lambda R$ of its own fence;</li>
+<li>$f(G)=\lambda\,f(V_x) = -\dfrac{AC^2\Delta}{(B^2-2AC)^2}$.</li>
+</ol></div>
+<div class="proof"><div class="blk-h">PROOF</div>
+Let $D=B^2-2AC$.
+<p><i>Step 1, $D>0$.</i> If $AC\le0$, then $D\ge B^2>0$. If $AC>0$, then $B^2\ge4AC$ gives $D\ge2AC>0$.</p>
+<p><i>Step 2, $0\le\lambda\le1$.</i> $\lambda\le1$ is the same as $|2AC|\le D$. For $AC\ge0$ this is $4AC\le B^2$, i.e. $\Delta\ge0$, with equality iff $\Delta=0$. For $AC<0$ it is $0\le B^2$, which is strict. $\lambda=0$ iff $C=0$.</p>
+<p><i>Step 3, the two forms of $G$ agree.</i> $V_x-F=-D/(2AB)$, so $F+\lambda(V_x-F)=-\frac CB-\frac{4A^2C^2}{D^2}\cdot\frac{D}{2AB}=-\frac{C(D+2AC)}{BD}=-\frac{CB}{D}$. Hence $|G-F|=\lambda R$, and $G$ lies between $F$ and $V_x$.</p>
+<p><i>Step 4, $f(G)=\lambda f(V_x)$.</i> $f(G)=C\,(ACB^2-B^2D+D^2)/D^2$. Since $D^2-B^2D=-2ACD=-2ACB^2+4A^2C^2$, the bracket equals $-AC\Delta$. So $f(G)=-AC^2\Delta/D^2=\lambda\cdot(-\Delta/4A)=\lambda f(V_x)$.</p>
+<p><i>Step 5, sign change.</i> $A f(F)=A^2F^2\ge0$ (because $BF=-C$), and $A f(G)=-\lambda\Delta/4\le0$, so $f$ has a zero between $F$ and $G$.</p>
+<p><i>Step 6, it is $r_n$.</i> $G$ lies between $F$ and $V_x$, and by Theorem 1(3) the only root there is $r_n$. If $\Delta=0$, $G=V_x$ is the double root.</p>
+<p><i>Step 7, the far root.</i> $f(2V_x-x)=f(x)$ and $r_f=2V_x-r_n$, so $r_f$ lies between $2V_x-G$ and $2V_x-F$. Writing $F_L\le F_R$ for the fences gives (2), and Step 4 is (3).</p>
+<div class="qed">∎</div></div>
+<div class="rmk"><div class="blk-h">COROLLARY (THE INNER HALF)</div>
+$F_2=\tfrac{F+G}{2}$ is exactly the Newton step from $F$, and $f(F_2)=A(F_2-F)^2$ (Taylor's formula for a quadratic is exact: $f(x_0+\delta)=f(x_0)+f'(x_0)\delta+A\delta^2$).
+So $A f(F_2)\ge0\ge A f(G)$, and $r_n$ lies between $F_2$ and $G$. The root is always in the half of the Theorem 1′ bracket away from the fence. Reflection gives the same for $r_f$.
+</div>
+<div class="prose"><p>Theorem 1′ shrinks each bracket of Theorem 1(3) by the factor $\lambda=\big(2\varepsilon/(1-2\varepsilon)\big)^2$.
+For $x^2-10x+1$ ($\lambda=1/2401$) the brackets are $[0.1,\,0.10204]$ and $[9.89796,\,9.9]$, containing the roots $5\mp2\sqrt6\approx0.10102,\ 9.89898$.
+For $x^2+0.5x-6$ ($\lambda=0.96$) the gain is small, which is the case recentering on $\Gamma$ repairs (§6).
+Console: <span class="no-tex"><a href="#A=1&B=-10&C=1">x²−10x+1</a> · <a href="#A=1&B=3&C=2">x²+3x+2</a> · <a href="#A=2&B=-5&C=2">2x²−5x+2</a></span>.</p></div>
+<figure class="fig">
+  <img src="img/deg2/fig_squeeze.svg" alt="Theorem 1 prime against Theorem 1">
+  <figcaption><b>FIG. 8</b> Theorem 1′ against Theorem 1 for the examples of Fig. 7. The grey brackets are Theorem 1(3) and the red ones are Theorem 1′.
+  (a) $x^2+3x+2$, $\lambda=\tfrac{16}{25}$: $r_-\in[-\tfrac73,-\tfrac95]$ and $r_+\in[-\tfrac65,-\tfrac23]$. (b) $2x^2-5x+2$, $\lambda=\tfrac{64}{289}$: $r_-\in[\tfrac25,\tfrac{10}{17}]$ and $r_+\in[\tfrac{65}{34},\tfrac{21}{10}]$.
+  The open dot is $(G, f(G))$, with $f(G)=\lambda f(V_x)$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_squeeze.pdf">PDF</a> · <a href="paper/deg2/figs/fig_squeeze.tex">.tex</a></div></figcaption>
+</figure>
+
+<h3 id="tighten">PER-ROOT BRACKETS AND TIGHTENING</h3>
+<div class="rmk"><div class="blk-h">COROLLARY (SIGN CHANGE ACROSS EACH BRACKET)</div>
+At the ends of the brackets of Theorem 1(3), $A\,f(F) = A\,f(2V_x-F) = A^2F^2 \ge 0$ and $A\,f(V_x) = -\Delta/4 \le 0$. So $f$ changes sign across each bracket, and each bracket contains one root; when $\Delta=0$ the double root is their shared endpoint $V_x$.
+</div>
+<div class="defn"><div class="blk-h">PROPOSITION 3 (TIGHTENING)</div>
+Let $A,B,C\ne0$ and $\Delta>0$. Put $a_1=F$, $c_1=V_x$, and
+$$a_{k+1}=a_k-\frac{f(a_k)}{f'(a_k)},\qquad c_{k+1}=a_k-f(a_k)\,\frac{c_k-a_k}{f(c_k)-f(a_k)}.$$
+<ol style="margin:4px 0 0 18px;padding:0">
+<li>$a_1=F$ is the Newton step from $x=0$.</li>
+<li>For every $k$, $r_n$ lies between $a_k$ and $c_k$. The $a_k$ approach $r_n$ monotonically from outside, and the $c_k$ approach it monotonically from inside.</li>
+<li>The outer error satisfies exactly $e_{k+1}=e_k^2/(2e_k+d)$ with $d=r_n-r_f$, so the convergence is quadratic. Starting from $0$, this recurrence is the gap identity.</li>
+<li>Level 2 in closed form: $\;F_2=-\dfrac CB\cdot\dfrac{B^2-AC}{B^2-2AC},\qquad G=-\dfrac{CB}{B^2-2AC}.$</li>
+</ol>
+Reflecting through $V_x$ gives the same for $r_f$.
+</div>
+<div class="proof"><div class="blk-h">PROOF</div>
+Take $A>0$, so $f$ is convex. (1) $0 - f(0)/f'(0) = -C/B$.
+(2) The tangent at $a_k$ lies below the graph, so its zero lies between $r_n$ and $a_k$ with $f\ge0$ there. The chord from $a_k$ to $c_k$ lies above the graph, so its zero has $f\le0$, i.e. it lies between $r_n$ and $c_k$. The base case is the corollary.
+(3) With $f=A(x-r_n)(x-r_f)$, a Newton step from $r_n+e$ lands at $r_n+e^2/(2e+d)$.
+(4) Substitute $f(F)=AF^2$ and $f(V_x)=-\Delta/4A$; the denominator $B^2-2AC$ is positive when $\Delta\ge0$.
+<div class="qed">∎</div></div>
+<div class="flag"><div class="blk-h">LITERATURE NOTE</div>
+The iteration is Fourier's classical combination of Newton's method and the chord method. What the fence adds is a closed-form starting bracket guaranteed to lie on the correct side of each root, with a closed-form second level.
+Still to check: the convergence rate of the inner endpoint (Ostrowski), and prior use of $-C/B$ as a Newton seed.
+</div>
+
+<figure class="fig">
+  <img src="img/deg2/fig_tighten.svg" alt="Per-root bracket tightening for 2x^2-5x+2">
+  <figcaption><b>FIG. 9</b> Tightening for $2x^2-5x+2$ near $r_n=\tfrac12$. (a) Level 1 is $[F,V_x]=[\tfrac25,\tfrac54]$. The tangent at $(F,AF^2)$ gives $F_2=\tfrac{42}{85}$, and the chord gives $G=\tfrac{10}{17}$.
+  (b) The bracket width falls from $0.85$ to $9.4\times10^{-2}$, $3.9\times10^{-4}$ and $5.9\times10^{-9}$. Level 2's inner end $G$ is the Theorem 1′ bound.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_tighten.pdf">PDF</a> · <a href="paper/deg2/figs/fig_tighten.tex">.tex</a> · <a href="#A=2&B=-5&C=2">console</a></div></figcaption>
+</figure>
+</section>
+
+<!-- ======================================================================= -->
+<section id="s4">
+<h2><span class="num">§4</span>Theorem 2 — the annular bound <span class="tag done">PROVED</span></h2>
+<div class="sub">COMPLEX ROOTS · PROOF IN THE ARGAND PLANE</div>
+
+<div class="thm"><div class="blk-h">THEOREM 2 (ANNULAR BOUND)</div>
+Let $A\neq0$, $B\neq0$, $\Delta<0$, with conjugate roots $r,\bar r$. Then
+$$|V_x| \;<\; |r| \;<\; 2|F|, \qquad\text{equivalently}\qquad \frac{|B|}{2|A|} < |r| < \frac{2|C|}{|B|},$$
+and $|r|$ is the geometric mean of the two radii: $|r| = \sqrt{|V_x|\cdot 2|F|}$.
+</div>
+
+<div class="proof"><div class="blk-h">PROOF (ARGAND PLANE)</div>
+<p><i>Step 1: the roots lie on a vertical line.</i> The Vieta sum gives $r+\bar r = 2\operatorname{Re} r = -B/A$, so $\operatorname{Re} r = V_x$. Both roots lie on the line
+$\ell:\ \operatorname{Re} z = V_x$. Since $\Delta<0$, the roots are not real, so $\operatorname{Im} r\neq 0$.</p>
+<p><i>Step 2: inner circle.</i> Since $B\neq0$, $V_x\neq0$. The line $\ell$ is tangent to the circle $|z| = |V_x|$ at the real point $V_x$.
+Every other point of $\ell$ lies strictly outside that circle, because $|z|^2 = V_x^2 + (\operatorname{Im} z)^2 > V_x^2$. Hence $|r|>|V_x|$.</p>
+<p><i>Step 3: the product pins the modulus.</i> The Vieta product gives $r\bar r = |r|^2 = C/A$, and this is positive. Also
+$$|V_x|\cdot 2|F| = \frac{|B|}{2|A|}\cdot\frac{2|C|}{|B|} = \frac{|C|}{|A|} = \frac{C}{A} = |r|^2 .$$</p>
+<p><i>Step 4: outer circle.</i> From Step 3, $2|F| = |r|^2/|V_x| = |r|\cdot\dfrac{|r|}{|V_x|} > |r|$, using Step 2.</p>
+<div class="qed">∎</div>
+<p style="margin:4px 0 0;color:var(--ink-2)">The only use of $\Delta<0$ is that the roots are non-real. The inner bound is the tangent line, and the outer bound is the inner bound reflected through the geometric mean.</p>
+</div>
+
+<div class="rmk"><div class="blk-h">REMARK (ALGEBRAIC CHECK AND CONVERSE)</div>
+Squaring, and using $C/A = |C|/|A|$: $|V_x|^2<|r|^2 \iff \dfrac{B^2}{4A^2}<\dfrac{|C|}{|A|} \iff B^2 < 4|A||C|$, and
+$|r|^2 < 4F^2 \iff \dfrac{|C|}{|A|} < \dfrac{4C^2}{B^2} \iff B^2 < 4|A||C|$.
+With $AC>0$, $B^2<4|A||C|$ is exactly $\Delta<0$, so each bound is equivalent to the regime itself.
+</div>
+
+<div class="rmk"><div class="blk-h">REMARK (INVERSION)</div>
+The roots lie on $\Gamma$, $V_x$ lies inside it, and $2F$ is the inverse of $V_x$, so $2F$ lies outside. The annulus $|V_x|<|z|<2|F|$ is bounded by two circles that inversion in $\Gamma$ exchanges.
+</div>
+
+<figure class="fig narrow">
+  <img src="img/deg2/fig_annulus.svg" alt="Annular bound for 5x^2-6x+5">
+  <figcaption><b>FIG. 10</b> Theorem 2 for $5x^2-6x+5$: $|V_x|=\tfrac35<|r|=1<2|F|=\tfrac53$. The line $\operatorname{Re} z=V_x$ is tangent to the inner circle, and the roots lie on $\Gamma$ (dashed). The outer radius is the inverse of $|V_x|$ in $\Gamma$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_annulus.pdf">PDF</a> · <a href="paper/deg2/figs/fig_annulus.tex">.tex</a> · <a href="#A=5&B=-6&C=5">console</a></div></figcaption>
+</figure>
+</section>
+
+<!-- ======================================================================= -->
+<section id="s5">
+<h2><span class="num">§5</span>One parameter: ε, and the mean reversal <span class="tag vet">TO VET: FRAMING</span></h2>
+<div class="sub">THEOREMS 1 AND 2 AS ONE STATEMENT</div>
+<div class="prose">
+<p><b>Normalization.</b> Substitute $x = -\frac{B}{A}\,t$. Then</p>
+$$f(x) = \frac{B^2}{A}\left(t^2 - t + \varepsilon\right),\qquad \varepsilon = \frac{AC}{B^2}.$$
+<p>The vertex goes to $t=\tfrac12$, the fence to $t = \varepsilon$, and the reflected fence to $1-\varepsilon$. Distances scale by the single factor $|A/B|$, so both theorems carry over unchanged.</p>
+<ul>
+<li><b>Real</b> ($\varepsilon\le\frac14$): roots $t_\pm = \frac{1\pm\sqrt{1-4\varepsilon}}{2}$, and Theorem 1(2) reads
+$\left|\varepsilon-\tfrac12\right|\ge\tfrac12\sqrt{1-4\varepsilon} \iff (1-2\varepsilon)^2 \ge 1-4\varepsilon \iff 4\varepsilon^2\ge0.$</li>
+<li><b>Complex</b> ($\varepsilon>\frac14$): $|t| = \sqrt\varepsilon$, and Theorem 2 reads $\tfrac12 < \sqrt\varepsilon < 2\varepsilon$, which holds exactly when $\varepsilon>\tfrac14$.</li>
+</ul>
+<p><b>Means.</b> For the root pair, the arithmetic mean is $M = \frac{r_1+r_2}{2} = V_x$ and the harmonic mean is $H = \frac{2r_1r_2}{r_1+r_2} = 2F$. In every regime</p>
+$$M\cdot H = r_1 r_2 = \frac{C}{A}, \qquad \left|\frac{H}{M}\right| = 4|\varepsilon| .$$
+<p>For a same-sign real pair, $G=\sqrt{r_1r_2}$ and the classical chain is $|H|\le G\le|M|$. For a conjugate pair, Theorem 2 is the same chain <b>reversed</b>:</p>
+$$|M| \;<\; |r| \;<\; |H| .$$
+<p>In the Argand plane, $M$ and $H$ are inverse in $\Gamma$ (for $C/A>0$). A same-sign real pair has $M$ outside $\Gamma$ and $H$ inside; a conjugate pair has $M$ inside and $H$ outside.
+Inversion swaps the two exactly when $M$ crosses $\Gamma$, i.e. $4\varepsilon = 1$, i.e. $\Delta = 0$. Theorems 1 and 2 are the two sides of $\varepsilon$ versus $\tfrac14$.</p>
+</div>
+<div class="flag"><div class="blk-h">VETTING NOTE</div>
+The identities are verified (algebra above; <span class="no-tex"><code>tests/test_poly2.js</code></span>, 200k random cases; <span class="no-tex"><code>vet/deg2_vet.py</code></span>).
+Before the reversed-mean framing goes into the paper as a headline, it needs a literature check for prior statements.
+</div>
+</section>
+
+<section id="s6">
+<h2><span class="num">§6</span>Efficiency of the bounds <span class="tag vet">LIT CHECK</span></h2>
+<div class="sub">HOW GOOD ARE THE BOUNDS · DEPENDS ONLY ON ROOT SHAPE</div>
+<div class="prose">
+<p>All the bounds scale with the roots: $(A,B,C)\to(A,\lambda B,\lambda^2C)$ multiplies the roots, $V_x$ and $F$ by $\lambda$ and leaves $\varepsilon$ fixed. Their quality depends only on the <b>shape</b> of the root pair.
+For real roots with $|r_s|\le|r_l|$ put $q=r_s/r_l\in[-1,1]$. For complex roots put $\theta=|\arg r|$. Then $\varepsilon = q/(1+q)^2$ or $\varepsilon = 1/(4\cos^2\theta)$.</p>
+</div>
+<div class="defn"><div class="blk-h">PROPOSITION 4 (EFFICIENCY)</div>
+<ol style="margin:4px 0 0 18px;padding:0">
+<li><b>Bracket efficiency:</b> root spread $/$ width of $[F, 2V_x-F]$ $\;=\eta_1=\dfrac{1-q^2}{1+q^2}$.</li>
+<li><b>Small root:</b> $|F-r_s|/|r_s| = |q|/(1+q)$. The fence is the first term of the Catalan series of the small root.</li>
+<li><b>Annulus slack:</b> $|r|/|V_x| = 2|F|/|r| = \sec\theta$.</li>
+<li><b>Against Fujiwara</b> $2\max\!\big(|B/A|,\sqrt{|C/2A|}\big)$: our outer bound on $\max|r|$ is at most Fujiwara's if and only if $|\varepsilon|\le1$. That covers all same-sign real pairs (ours overestimates by a factor in $[1,\tfrac32]$, Fujiwara's by one in $[2,4]$), complex pairs with $\theta\le60^\circ$, and opposite-sign pairs with $|q|\le(3-\sqrt5)/2=1/\varphi^2$.</li>
+</ol></div>
+<div class="proof"><div class="blk-h">PROOF</div>
+By scale invariance take the roots to be $q, 1$ or $e^{\pm i\theta}$. Then $V_x=\tfrac{1+q}2$, $F=\tfrac q{1+q}$ and $2|F-V_x|=\tfrac{1+q^2}{1+q}$, giving (1) and (2). (3) is $V_x=\cos\theta$.
+For (4), divide by $|B/A|$: Fujiwara becomes $2\max(1,\sqrt{|\varepsilon|/2})$, and ours becomes $1-\varepsilon$ (real) or $2\varepsilon$ (complex). Comparing on $|\varepsilon|\le2$ and $|\varepsilon|>2$ puts the crossing at $|\varepsilon|=1$.
+<div class="qed">∎</div></div>
+<div class="prose"><p><b>Reading:</b> the bounds are sharp when $|B|$ is large compared with $\sqrt{|AC|}$, and they degrade as $B\to0$. Where $|\varepsilon|>1$, use $\min(\text{ours},\text{Fujiwara})$.
+Fujiwara's bound only limits $\max|r|$. It gives no two-sided, per-root location and no lower bound, and those are what the fence and the annulus provide.</p></div>
+<div class="defn"><div class="blk-h">PROPOSITION 5 (RECENTERING ON Γ)</div>
+Rescaling cannot help: $\varepsilon$ is unchanged by $x\mapsto\lambda x$, by $f\mapsto\mu f$ and by $x\mapsto 1/x$. A translation can.
+Let $C/A<0$, $\rho=\sqrt{|C/A|}$, $s=\sqrt{|\varepsilon|}$, $h=\operatorname{sgn}(AB)\,\rho$, and $g(y)=f(y+h)$. Then
+<ol style="margin:4px 0 0 18px;padding:0">
+<li>$\varepsilon' = \dfrac{s}{(2s+1)^2}$;</li>
+<li>$0<\varepsilon'\le\tfrac18$ always, $\varepsilon'\le\tfrac19$ whenever $|\varepsilon|\ge1$, and $\varepsilon'\sim\tfrac{1}{4s}\to0$ as $B\to0$;</li>
+<li>the roots of $g$ have the same sign, $q'\le 3-2\sqrt2$, and $\eta_1'\ge \tfrac{2\sqrt2}{3}\approx 0.943$;</li>
+<li>the recentered fence is the Newton step from $h$: $F_h = h - f(h)/f'(h)$.</li>
+</ol></div>
+<div class="proof"><div class="blk-h">PROOF</div>
+Take $A>0$ and let $\sigma=\operatorname{sgn}B$. From $A\rho^2=-C$: $f(h)=|B|\rho$ and $f'(h)=\sigma(2A\rho+|B|)$, so $\varepsilon'=A|B|\rho/(2A\rho+|B|)^2 = s/(2s+1)^2$ with $s = A\rho/|B|$.
+$8s\le(2s+1)^2 \iff (2s-1)^2\ge0$, and $s/(2s+1)^2$ decreases for $s\ge\tfrac12$, so it equals $\tfrac19$ at $s=1$.
+Since $\varepsilon'>0$ the shifted roots have the same sign, and $q'/(1+q')^2\le\tfrac18$ gives $q'\le3-2\sqrt2$, which in Proposition 4(1) gives $\eta_1' \ge 2\sqrt2/3$.
+<div class="qed">∎</div></div>
+<div class="prose"><p>Every opposite-sign pair becomes a same-sign pair. For $x^2+0.5x-6$ ($\varepsilon=-24$) the fence moves from $12$ to $F_h=2.2226$, against the root $2.2122$
+(<span class="no-tex"><a href="#A=1&B=0.5&C=-6">load</a>, then press <b>RECENTER ON Γ</b></span>).
+Complex roots need no recentering: Vieta already gives $\operatorname{Re} r=V_x$ and $|r|=\rho$ exactly.</p></div>
+<div class="defn"><div class="blk-h">PROPOSITION 6 (EFFICIENCY OF THEOREM 1′)</div>
+Real distinct roots, $B,C\ne0$, $q=r_s/r_l$:
+<ol style="margin:4px 0 0 18px;padding:0">
+<li>the fence is nearer the smaller-magnitude root: $r_n=r_s$;</li>
+<li>$\lambda=\dfrac{4q^2}{(1+q^2)^2}$, so the Theorem 1′ bracket of each root is $\lambda$ times the Theorem 1(3) bracket;</li>
+<li><b>sharpness:</b> the fence-to-root distance $|F-r_n|$ is the fraction $\tfrac{1+q^2}{2}\in[\tfrac12,1)$ of the Theorem 1′ bracket, against the fraction $\tfrac{2q^2}{1+q^2}$ of the Theorem 1(3) bracket;</li>
+<li>the Theorem 1′ bracket is $\tfrac{2q^2}{1-q^4}$ times the root spread, and $\tfrac{2|q|}{(1+q)(1+q^2)}$ times $|r_s|$;</li>
+<li>after recentering on $\Gamma$, every opposite-sign pair has $\lambda'\le\tfrac19$, and its brackets are at most $0.059$ times the root spread.</li>
+</ol></div>
+<div class="proof"><div class="blk-h">PROOF</div>
+$x\mapsto\kappa x$ scales $F,V_x,G$ by $1/\kappa$ and fixes $\lambda$, so take the roots to be $q,1$: $F=\tfrac q{1+q}$, $V_x=\tfrac{1+q}2$.
+(1) $|F-q|=\tfrac{q^2}{1+q}<\tfrac1{1+q}=|F-1|$.
+(2) $2\varepsilon/(1-2\varepsilon)=2q/(1+q^2)$.
+(3) $R=\tfrac{1+q^2}{2(1+q)}$ and $\lambda R=\tfrac{2q^2}{(1+q^2)(1+q)}$; divide $\tfrac{q^2}{1+q}$ by each.
+(4) Divide $\lambda R$ by $1-q$ and by $|q|$.
+(5) $\varepsilon'\le\tfrac18$ gives $\lambda'\le(1/3)^2$, and $q'\le3-2\sqrt2$ gives $2q'^2/(1-q'^4)\le0.059$.
+<div class="qed">∎</div></div>
+<div class="prose"><p><b>Reading:</b> the Theorem 1 bracket can be almost empty. For very unequal roots, the root uses only about $2q^2$ of the distance from the fence to the vertex.
+The Theorem 1′ bracket is never more than twice the width the root needs, for every real quadratic, and the corollary halves it for free.</p>
+<table class="dt">
+<tr><th>$q$</th><th>$\lambda$</th><th>sharpness, Thm 1(3)</th><th>sharpness, Thm 1′</th><th>Thm 1′ width / spread</th></tr>
+<tr><td>$0.01$</td><td>$0.0004$</td><td>$0.0002$</td><td>$0.500$</td><td>$0.0002$</td></tr>
+<tr><td>$0.1$</td><td>$0.039$</td><td>$0.020$</td><td>$0.505$</td><td>$0.020$</td></tr>
+<tr><td>$0.5$</td><td>$0.64$</td><td>$0.40$</td><td>$0.625$</td><td>$0.53$</td></tr>
+<tr><td>$0.9$</td><td>$0.99$</td><td>$0.90$</td><td>$0.905$</td><td>$4.7$ (near-double)</td></tr>
+<tr><td>$-0.2$</td><td>$0.148$</td><td>$0.077$</td><td>$0.520$</td><td>$0.080$</td></tr>
+</table></div>
+<figure class="fig">
+  <img src="img/deg2/fig_efficiency.svg" alt="Efficiency of the fence and annulus bounds against Fujiwara">
+  <figcaption><b>FIG. 11</b> Efficiency against root shape. (a) Real roots: $\eta_1$, and the overestimation of $\max|r|$ by the outer fence and by Fujiwara; they cross at $q=-1/\varphi^2$. (b) Complex roots: $\sec\theta$ against Fujiwara; they cross at $60^\circ$. Dash-dot in (a): $\eta_1'$ after recentering on $\Gamma$, never below $2\sqrt2/3$. (c) Theorem 1′: $\lambda$ and the sharpness of both theorems; Theorem 1′ never falls below $\tfrac12$.
+  <div class="dl no-tex"><a href="paper/deg2/figs/fig_efficiency.pdf">PDF</a> · <a href="paper/deg2/figs/fig_efficiency.tex">.tex</a> · <code>vet/deg2_efficiency.py</code></div></figcaption>
+</figure>
+<div class="rmk"><div class="blk-h">SUMMARY · WHERE THE FENCE THEOREMS ARE STRONG, ADEQUATE, WEAK</div>
+<b>Strong</b>, for very unequal roots ($|AC|\ll B^2$): the inner half is about $q^2$ of the spread, $F_2$ has relative error of order $|q|^3$, and Newton from $F$ reaches double precision in 2–3 steps.<br>
+<b>Adequate</b>, for same-sign roots of comparable size ($0.3\lesssim q\lesssim0.9$): the inner half is 10–27% of $|r_s|$, and Newton from $F$ needs 5–8 steps.<br>
+<b>Weak</b>, near a double root (brackets stay a fixed fraction of the root size while the separation is $\sqrt\Delta/|A|$), and for small $B$ ($F\to\infty$, $\sec\theta\to\infty$). Recentering repairs the real small-$B$ case but uses one square root; for complex roots Vieta already gives $\operatorname{Re} r$ and $|r|$ exactly.<br>
+<b>In short:</b> elementary, certified, square-root-free statements about where the roots lie. They are sharpest exactly where the quadratic formula is numerically most delicate, and they give a guaranteed starting bracket for Newton's method.
+</div>
+</section>
+
+<section id="s7">
+<h2><span class="num">§7</span>Status</h2>
+<table class="dt">
+<tr><th>ITEM</th><th>STATUS</th></tr>
+<tr><td>Part I: Vieta decomposition, root recovery (Prop. 1), root plane + pair-point reading (Fig. 1), conics + hyperbolic/circular traces (Fig. 2)</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Vieta circle constructions (Prop. 2), fence = inverse of vertex</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Theorem 1: real-line proof, gap identity, power-of-point remark</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Theorem 2: Argand proof, converse, inversion remark</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Per-root brackets + tightening (Prop. 3, closed-form level 2)</td><td><span class="tag done">DONE</span> <span class="tag vet">LIT CHECK</span></td></tr>
+<tr><td>Efficiency vs Fujiwara (Prop. 4); recentering on Γ (Prop. 5)</td><td><span class="tag done">DONE</span> <span class="tag vet">LIT CHECK</span></td></tr>
+<tr><td>Theorem 1′ (extended fence bound, λ-squeeze), step proof, inner-half corollary, efficiency (Prop. 6)</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Paper figures 1–11</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>ε unification + reversed-mean framing</td><td><span class="tag vet">LIT CHECK</span></td></tr>
+<tr><td>Literature: classical constructions of quadratic roots (originality of Prop. 2 framing)</td><td><span class="tag vet">LIT CHECK</span></td></tr>
+<tr><td>DEG(3): $r_1=a+b,\ r_2=a-b,\ r_3=-2a$</td><td><span class="tag vet">DRAFTING</span> <a href="paper.html#deg3">paper</a></td></tr>
+</table>
+</section>
+</main>
+
+<footer class="foot">_poly_explorer_mk1 · Nathan "Steve_" Herling · DEG(2) build mk1 · static HTML/CSS/JS · math by KaTeX</footer>
+<div id="status"><span class="grow"></span><span class="s-key">_poly_explorer_mk1</span></div>
+
+<script defer src="js/boot.js"></script>
+<script defer src="js/poly2.js"></script>
+<script defer src="js/plot.js"></script>
+<script defer src="js/deg2_console.js"></script>
+</body>
+</html>

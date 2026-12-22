@@ -1,0 +1,45 @@
+% One real root.  (a) p < 0: y = X^3 - 3X + 4 (s = 1, q = 4 > 2s^3): the level y = f(s) = 2 re-crosses at -2s,
+%   so r < -2s; cube-root fence at k = -s gives r >= -s - cbrt(q + 2s^3) = -2.817; annulus r >= -cbrt(4q) = -2.520.
+%   Bracket [-2.520, -2] contains r = -2.196.
+% (b) p > 0: y = X^3 + 3X - 4: the inflection tangent y = q + pX meets y = 0 at F0 = -q/p = 4/3;
+%   r lies between 0 and F0, |r| <= cbrt|q| = 1.587, |r| >= |q|/(|q|^(2/3) + p) = 0.725.  r = 1.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[graph, name=pa, width=8.2cm, height=7cm, xmin=-3.1, xmax=1.9, ymin=-3.2, ymax=7.2,
+  xtick={-1,1}, xticklabels={$-s$,$s$}, ytick=\empty,
+  title={(a) $y=X^3-3X+4$\quad($p<0$)}, title style={font=\small}]
+  \addplot[level, domain=-3.1:1.9] {2};
+  \addplot[level, domain=-3.1:1.9] {6};
+  \addplot[cub, domain=-2.75:1.85] {x^3-3*x+4};
+  \node[bpt, inner sep=1.3pt] at (axis cs:1,2) {}; \node[bpt, inner sep=1.3pt] at (axis cs:-2,2) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:-1,6) {};
+  \draw[fence] (axis cs:-2,2) -- (axis cs:-2,0);
+  \draw[fence, dash pattern=on 1.5pt off 1.5pt] (axis cs:-2.51984,-3.2) -- (axis cs:-2.51984,7.2);
+  \draw[guide] (axis cs:-2.81712,-3.2) -- (axis cs:-2.81712,7.2);
+  \draw[brk, hypEW] (axis cs:-2.51984,-0.45) -- (axis cs:-2,-0.45);
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:-1.97,0.05) {$-2s$};
+  \node[ppt, inner sep=1.4pt] at (axis cs:-2.19582,0) {};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:-1.95,2.05) {$y=f(s)$};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:-0.9,6.05) {$y=f(-s)$};
+  \node[lab, font=\scriptsize, anchor=north west, align=left] at (axis cs:-2.45,-1.0) {$-\sqrt[3]{4|q|}$};
+  \node[lab, font=\scriptsize, anchor=west, align=left] at (axis cs:-2.78,5.2) {$-s-\sqrt[3]{q+2s^3}$};
+\end{axis}
+\begin{axis}[graph, name=pb, at={($(pa.east)+(1.0cm,0)$)}, anchor=west, width=8.2cm, height=7cm,
+  xmin=-1.0, xmax=2.1, ymin=-5.2, ymax=6.2, xtick={1}, ytick=\empty,
+  title={(b) $y=X^3+3X-4$\quad($p>0$)}, title style={font=\small}]
+  \addplot[fenceC, line width=0.9pt, domain=-0.2:1.8] {-4+3*x};
+  \addplot[cub, domain=-1:1.95] {x^3+3*x-4};
+  \node[rpt, fill=fenceC] at (axis cs:1.33333,0) {};
+  \node[bpt, inner sep=1.3pt] at (axis cs:0,-4) {};
+  \draw[guide] (axis cs:1.5874,-5.2) -- (axis cs:1.5874,6.2);
+  \draw[brk, hypNS] (axis cs:0.72474,-0.55) -- (axis cs:1.33333,-0.55);
+  \node[ppt, inner sep=1.4pt] at (axis cs:1,0) {};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:1.36,0.15) {$F_0=-q/p$};
+  \node[lab, font=\scriptsize, anchor=west, text=fenceC] at (axis cs:0.1,-3.4) {inflection tangent};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:1.6,4.5) {$\sqrt[3]{|q|}$};
+  \node[lab, font=\scriptsize, anchor=north east] at (axis cs:0.74,-0.7) {$\frac{|q|}{|q|^{2/3}+p}$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

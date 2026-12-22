@@ -1,0 +1,81 @@
+% The root circle (x-a)^2 + (y-k)^2 = b^2 drawn on top of the graph of the cubic (plane of the graph = Argand plane).
+% Power of (a,0) with respect to the circle: k^2 - b^2 = -D.
+% (a) X^3-3X+1, a = 0.9397, sqrt D = 0.5924: circles k = 0 (b = 0.5924, bold) and k = 0.5 (b = 0.7752) both cut the
+%     axis exactly where the graph does, at a +/- sqrt D = 1.532, 0.347; the third crossing is -2a = -1.879.
+% (b) X^3-3X+2, a = 1, D = 0: circles with b = |k| (k = 0.6 bold, k = 1.1 dashed) touch the axis at the double root 1,
+%     where the graph is also tangent; the third crossing is -2a = -2.
+% (c) X^3-3X+4, a = 1.0979, eta = 0.7850, lift k = 1.2, b = 0.9076: the circle floats above the axis; the tangent from
+%     (a,0) has length eta; swung onto x = a it marks the complex root a + i eta. The graph crosses only at -2a = -2.196.
+% (d) X^3+3X-4, a = -0.5, eta = 1.9365, lift k = 2.4, b = 1.4177: same construction; real root -2a = 1.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+% ---------------- (a) circle cuts the axis -----------------------------------
+\begin{axis}[graph, axis equal image, name=pa, width=6.9cm, xmin=-2.4, xmax=2.4, ymin=-1.7, ymax=3.4,
+  xtick=\empty, ytick=\empty, xlabel={$x$}, title={(a) $X^3-3X+1$ (cuts)}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, domain=-2.2:2.15] {x^3-3*x+1};
+  \addplot[ell, line width=1.5pt, domain=0:360] ({0.93969+0.59240*cos(x)},{0.59240*sin(x)});
+  \addplot[ell, dashed, domain=0:360] ({0.93969+0.77519*cos(x)},{0.5+0.77519*sin(x)});
+  \draw[guide] (axis cs:0.93969,0) -- (axis cs:0.93969,0.5);
+  \node[bpt, inner sep=1.1pt] at (axis cs:0.93969,0.5) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:0.93969,0) {};
+  \node[rpt] at (axis cs:1.53209,0) {}; \node[rpt] at (axis cs:0.34730,0) {};
+  \node[rpt, fill=fenceC] at (axis cs:-1.87939,0) {};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:-1.87939,-0.08) {$-2a$};
+  \node[lab, font=\scriptsize, anchor=south west] at (axis cs:1.0,1.25) {$(a,k)$, $b$};
+  \draw[guide] (axis cs:1.05,1.27) -- (axis cs:0.96,0.53);
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:1.6,-0.3) {$a\pm\sqrt D$};
+\end{axis}
+% ---------------- (b) circle touches: double root ------------------------------
+\begin{axis}[graph, axis equal image, name=pb, at={($(pa.east)+(0.6cm,0)$)}, anchor=west, width=6.9cm,
+  xmin=-2.4, xmax=2.4, ymin=-1.7, ymax=3.4, xtick=\empty, ytick=\empty, xlabel={$x$},
+  title={(b) $X^3-3X+2$ (touches)}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, domain=-2.25:2.05] {x^3-3*x+2};
+  \addplot[ell, line width=1.5pt, domain=0:360] ({1+0.6*cos(x)},{0.6+0.6*sin(x)});
+  \addplot[ell, dashed, domain=0:360] ({1+1.1*cos(x)},{1.1+1.1*sin(x)});
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1.1);
+  \node[bpt, inner sep=1.1pt] at (axis cs:1,0.6) {};
+  \node[bpt, inner sep=1.1pt] at (axis cs:1,1.1) {};
+  \node[rpt] at (axis cs:1,0) {};
+  \node[rpt, fill=fenceC] at (axis cs:-2,0) {};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:-2,-0.08) {$-2a$};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:1,-0.08) {$a$ (double)};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:1.65,1.6) {$b=|k|$};
+\end{axis}
+% ---------------- (c) circle floats, p < 0 ------------------------------------
+\begin{axis}[graph, axis equal image, name=pc, at={($(pa.south)+(0,-1.3cm)$)}, anchor=north, width=6.9cm,
+  xmin=-2.6, xmax=2.4, ymin=-1.7, ymax=3.4, xtick=\empty, ytick=\empty, xlabel={$x$},
+  title={(c) $X^3-3X+4$ (floats)}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, domain=-2.45:1.8] {x^3-3*x+4};
+  \addplot[hew, solid, line width=1.3pt, domain=0:360] ({1.09791+0.90761*cos(x)},{1.2+0.90761*sin(x)});
+  \draw[guide] (axis cs:1.09791,0) -- (axis cs:1.09791,1.2);
+  \draw[line width=1.3pt, hypEW!80!black] (axis cs:1.09791,0) -- (axis cs:1.69162,0.51356);
+  \addplot[black!60, dashed, -{Stealth[length=4pt]}, domain=40.86:88] ({1.09791+0.785*cos(x)},{0.785*sin(x)});
+  \node[bpt, inner sep=1.1pt] at (axis cs:1.09791,1.2) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:1.09791,0) {};
+  \node[cpt] at (axis cs:1.09791,0.785) {};
+  \node[rpt, fill=fenceC] at (axis cs:-2.19582,0) {};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:-2.19582,-0.08) {$-2a$};
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:1.35,-0.3) {$\eta=\sqrt{k^2-b^2}$};
+  \node[lab, font=\scriptsize, anchor=east] at (axis cs:1.02,0.80) {$a+i\eta$};
+\end{axis}
+% ---------------- (d) circle floats, p > 0 ------------------------------------
+\begin{axis}[graph, axis equal image, name=pd, at={($(pc.east)+(0.6cm,0)$)}, anchor=west, width=6.9cm,
+  xmin=-2.4, xmax=2.4, ymin=-1.7, ymax=4.0, xtick=\empty, ytick=\empty, xlabel={$x$},
+  title={(d) $X^3+3X-4$ (floats)}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, domain=-0.75:1.7] {x^3+3*x-4};
+  \addplot[hns, solid, line width=1.3pt, domain=0:360] ({-0.5+1.41774*cos(x)},{2.4+1.41774*sin(x)});
+  \draw[guide] (axis cs:-0.5,0) -- (axis cs:-0.5,2.4);
+  \draw[line width=1.3pt, hypNS] (axis cs:-0.5,0) -- (axis cs:0.64394,1.56241);
+  \addplot[black!60, dashed, -{Stealth[length=4pt]}, domain=53.78:88] ({-0.5+1.93649*cos(x)},{1.93649*sin(x)});
+  \node[bpt, inner sep=1.1pt] at (axis cs:-0.5,2.4) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:-0.5,0) {};
+  \node[cpt, fill=hypNS] at (axis cs:-0.5,1.93649) {};
+  \node[rpt, fill=fenceC] at (axis cs:1,0) {};
+  \node[lab, font=\scriptsize, anchor=north west] at (axis cs:1.02,-0.05) {$-2a$};
+  \node[lab, font=\scriptsize, anchor=east] at (axis cs:-0.58,1.95) {$a+i\eta$};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:0.25,0.55) {$\eta$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

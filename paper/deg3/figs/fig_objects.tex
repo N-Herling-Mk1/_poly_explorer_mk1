@@ -1,0 +1,61 @@
+% Root-first geometric objects in the plane of the graph (read as the Argand plane: x = Re, y = Im).
+% Unified rectangular hyperbola H: (x-a)^2 - y^2 = D, centre (a,0), asymptotes y = +/-(x-a).
+%   D > 0: H and the root circle (x-a)^2 + y^2 = D cross the x-axis at r1, r2 = a +/- sqrt D.
+%   D < 0: H opens vertically; its vertices (a, +/-eta), eta = sqrt(-D), are the complex roots.
+% r3 = -2a; the inflection point (origin) is the centroid, dividing [r3, a] in the ratio 2:1.
+% (a) X^3-3X+1: a = 0.9397, sqrt D = 0.5924, roots 1.532, 0.347, -1.879.
+% (b) X^3-3X+4: a = 1.0979, eta = 0.7850, real root -2.196.
+% (c) X^3+3X-4: a = -1/2, eta = 1.9365, real root 1.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+% ---------------- (a) D > 0 -------------------------------------------------
+\begin{axis}[graph, axis equal image, name=pa, width=6.6cm, xmin=-2.4, xmax=2.6, ymin=-2.3, ymax=2.3,
+  xtick=\empty, ytick=\empty, title={(a) $X^3-3X+1$, $D>0$}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, black!35, domain=-2.2:2.25] {x^3-3*x+1};
+  \addplot[guide, domain=-2.4:2.6] {x-0.93969};
+  \addplot[guide, domain=-2.4:2.6] {-(x-0.93969)};
+  \addplot[hew, solid, domain=-1.6:1.6] ({0.93969+0.59240*cosh(x)},{0.59240*sinh(x)});
+  \addplot[hew, solid, domain=-1.6:1.6] ({0.93969-0.59240*cosh(x)},{0.59240*sinh(x)});
+  \addplot[ell, domain=0:360] ({0.93969+0.59240*cos(x)},{0.59240*sin(x)});
+  \node[rpt] at (axis cs:1.53209,0) {}; \node[rpt] at (axis cs:0.34730,0) {};
+  \node[rpt, fill=fenceC] at (axis cs:-1.87939,0) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:0.93969,0) {};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:-1.87939,-0.08) {$r_3=-2a$};
+  \node[lab, font=\scriptsize, anchor=south] at (axis cs:0.94,0.62) {$a\pm\sqrt D$};
+  \node[lab, font=\scriptsize, anchor=north west, text=hypEW!85!black] at (axis cs:1.55,-1.1) {$H$};
+\end{axis}
+% ---------------- (b) D < 0, p < 0 ------------------------------------------
+\begin{axis}[graph, axis equal image, name=pb, at={($(pa.east)+(0.7cm,0)$)}, anchor=west, width=6.6cm,
+  xmin=-2.6, xmax=2.6, ymin=-2.3, ymax=2.3, xtick=\empty, ytick=\empty,
+  title={(b) $X^3-3X+4$, $D<0$}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, black!35, domain=-2.45:1.7] {x^3-3*x+4};
+  \addplot[guide, domain=-2.6:2.6] {x-1.09791};
+  \addplot[guide, domain=-2.6:2.6] {-(x-1.09791)};
+  \addplot[hew, solid, domain=-1.7:1.7] ({1.09791+0.78500*sinh(x)},{0.78500*cosh(x)});
+  \addplot[hew, solid, domain=-1.7:1.7] ({1.09791+0.78500*sinh(x)},{-0.78500*cosh(x)});
+  \node[cpt] at (axis cs:1.09791,0.785) {}; \node[cpt] at (axis cs:1.09791,-0.785) {};
+  \node[rpt, fill=fenceC] at (axis cs:-2.19582,0) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:1.09791,0) {};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:1.18,0.62) {$a+i\eta$};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:1.18,-0.62) {$a-i\eta$};
+  \node[lab, font=\scriptsize, anchor=south] at (axis cs:-2.0,0.08) {$-2a$};
+\end{axis}
+% ---------------- (c) D < 0, p > 0 ------------------------------------------
+\begin{axis}[graph, axis equal image, name=pc, at={($(pb.east)+(0.7cm,0)$)}, anchor=west, width=6.6cm,
+  xmin=-2.6, xmax=2.6, ymin=-2.6, ymax=2.6, xtick=\empty, ytick=\empty,
+  title={(c) $X^3+3X-4$, $D<0$}, title style={font=\small, yshift=8pt}]
+  \addplot[cub, black!35, domain=-0.9:1.75] {x^3+3*x-4};
+  \addplot[guide, domain=-2.6:2.6] {x+0.5};
+  \addplot[guide, domain=-2.6:2.6] {-(x+0.5)};
+  \addplot[hns, solid, domain=-1.1:1.1] ({-0.5+1.93649*sinh(x)},{1.93649*cosh(x)});
+  \addplot[hns, solid, domain=-1.1:1.1] ({-0.5+1.93649*sinh(x)},{-1.93649*cosh(x)});
+  \node[cpt, fill=hypNS] at (axis cs:-0.5,1.93649) {}; \node[cpt, fill=hypNS] at (axis cs:-0.5,-1.93649) {};
+  \node[rpt, fill=fenceC] at (axis cs:1,0) {};
+  \node[circle, draw=black, fill=white, inner sep=1.1pt] at (axis cs:-0.5,0) {};
+  \node[lab, font=\scriptsize, anchor=west] at (axis cs:-0.38,2.1) {$a+i\eta$};
+  \node[lab, font=\scriptsize, anchor=north] at (axis cs:1.05,-0.08) {$-2a$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

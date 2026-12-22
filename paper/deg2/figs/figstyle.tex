@@ -1,0 +1,41 @@
+% figstyle.tex -- shared style for the deg(2) paper figures (pgfplots)
+% Line styles are distinguishable in grayscale print; colour is secondary.
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{circC}{HTML}{0087A8}   % circle: conjugate pairs
+\definecolor{hypEW}{HTML}{D07A00}   % E-W hyperbola: same-sign real pairs
+\definecolor{hypNS}{HTML}{B0123A}   % N-S hyperbola: opposite-sign real pairs
+\definecolor{coneC}{HTML}{6B7F8C}   % light cone C = 0
+\tikzset{
+  circ/.style   = {circC, line width=1.1pt},
+  hew/.style    = {hypEW, line width=1.1pt, dashed, dash pattern=on 5pt off 2.5pt},
+  hns/.style    = {hypNS, line width=1.1pt, dash pattern=on 6pt off 2pt on 1.2pt off 2pt},
+  cone/.style   = {coneC, line width=0.6pt, dotted},
+  spine/.style  = {black, line width=1.0pt},
+  guide/.style  = {black!55, line width=0.5pt, dash pattern=on 2pt off 1.5pt},
+  bpt/.style    = {circle, fill=black, inner sep=1.6pt},
+  ppt/.style    = {circle, draw=black, fill=white, line width=0.8pt, inner sep=1.8pt},
+  rpt/.style    = {circle, fill=black, inner sep=1.3pt},
+  gam/.style    = {circC, line width=1.2pt},
+  orth/.style   = {hypEW, line width=1.0pt, dashed, dash pattern=on 5pt off 2.5pt},
+  tang/.style   = {black, line width=0.9pt},
+  lab/.style    = {font=\small, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt},
+}
+\pgfplotsset{
+  argand/.style = {
+    axis equal image, axis lines=middle,
+    xlabel={$\operatorname{Re} z$}, ylabel={$\operatorname{Im} z$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}, every axis plot/.append style={samples=200},
+    clip=true,
+  },
+  chart/.style = {
+    axis equal image, axis lines=middle,
+    xlabel={$a$}, ylabel={$b$},
+    xlabel style={anchor=west}, ylabel style={anchor=south},
+    tick label style={font=\footnotesize}, every axis plot/.append style={samples=200},
+    clip=true,
+  },
+}
